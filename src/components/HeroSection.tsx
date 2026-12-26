@@ -1,0 +1,204 @@
+"use client";
+
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { ArrowRight, BookOpen, Calendar, Users, Video } from "lucide-react";
+import { TuaPatternBand } from "@/components/BrandMark";
+import {
+  EDITORIAL_EASE,
+  heroLineVariants,
+  heroStaggerContainer,
+} from "@/lib/motion";
+
+const TRUST_METRICS = [
+  {
+    icon: Users,
+    value: "100 Seats",
+    label: "Strict Cohort Cap",
+  },
+  {
+    icon: Video,
+    value: "2× Monthly",
+    label: "Live Zoom + Podcast",
+  },
+  {
+    icon: Calendar,
+    value: "24–48 hrs",
+    label: "Recorded Library Access",
+  },
+] as const;
+
+export function HeroSection() {
+  return (
+    <section
+      id="top"
+      className="relative overflow-hidden bg-warm-white bg-editorial-grid pt-8 pb-16 sm:pt-12 sm:pb-24 lg:pt-16 lg:pb-28"
+    >
+      {/* Subtle warm radial depth behind hero copy */}
+      <div
+        className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-peach/20 blur-3xl"
+        aria-hidden="true"
+      />
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10 xl:gap-14">
+          {/* Left Editorial Column */}
+          <motion.div
+            variants={heroStaggerContainer}
+            initial="hidden"
+            animate="visible"
+            className="lg:col-span-7 flex flex-col items-start"
+          >
+            {/* Eyebrow Pills */}
+            <motion.div
+              variants={heroLineVariants}
+              className="mb-6 flex flex-wrap items-center gap-2.5"
+            >
+              <span className="inline-flex items-center gap-2 rounded-full bg-charcoal px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-warm-white">
+                <span className="h-1.5 w-1.5 rounded-full bg-vermilion" />
+                The Upgrade Academy • 12-Month Mentorship
+              </span>
+              <span className="inline-flex items-center rounded-full bg-peach/70 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-charcoal">
+                Become More.
+              </span>
+            </motion.div>
+
+            {/* Monumental Editorial Headline */}
+            <motion.h1
+              variants={heroLineVariants}
+              className="text-[clamp(2.75rem,7vw,5.25rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-charcoal"
+            >
+              The Ordered
+              <br />
+              Life
+              <span
+                className="ml-1 inline-block h-[0.18em] w-[0.18em] bg-vermilion align-baseline"
+                aria-hidden="true"
+              />
+            </motion.h1>
+
+            {/* Editorial Tagline */}
+            <motion.p
+              variants={heroLineVariants}
+              className="mt-6 max-w-xl text-base leading-relaxed text-charcoal/75 sm:text-lg lg:text-[1.2rem]"
+            >
+              A 12-month mentorship journey that upgrades your{" "}
+              <strong className="font-bold text-charcoal">vision</strong>,{" "}
+              <strong className="font-bold text-charcoal">relationships</strong>,
+              and <strong className="font-bold text-charcoal">results</strong>
+              —built on structure, accountability, and timeless wisdom.
+            </motion.p>
+
+            {/* Primary & Secondary CTAs — Single-line crisp across breakpoints */}
+            <motion.div
+              variants={heroLineVariants}
+              className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4"
+            >
+              <a
+                href="#apply"
+                className="group inline-flex h-[52px] items-center justify-center gap-2.5 whitespace-nowrap rounded-xl bg-vermilion px-7 text-sm font-bold text-warm-white shadow-[0_8px_24px_rgba(244,67,54,0.28)] transition-all duration-200 hover:bg-vermilion-dark hover:shadow-[0_10px_28px_rgba(244,67,54,0.36)] active:scale-[0.98] sm:text-base"
+              >
+                <span>Apply for the Next Cohort</span>
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+              </a>
+
+              <a
+                href="#curriculum"
+                className="group inline-flex h-[52px] items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-charcoal/20 bg-warm-white-pure px-6 text-sm font-bold text-charcoal transition-all duration-200 hover:border-charcoal hover:bg-charcoal hover:text-warm-white active:scale-[0.98] sm:text-base"
+              >
+                <BookOpen className="h-4 w-4 text-vermilion transition-colors group-hover:text-peach" />
+                <span>Explore 12-Month Curriculum</span>
+              </a>
+            </motion.div>
+
+            {/* Architectural Trust Strip */}
+            <motion.div
+              variants={heroLineVariants}
+              className="mt-10 grid w-full max-w-xl grid-cols-3 gap-3 border-t border-charcoal/12 pt-6 sm:gap-6"
+            >
+              {TRUST_METRICS.map(({ icon: Icon, value, label }) => (
+                <div key={label} className="flex flex-col">
+                  <div className="flex items-center gap-1.5 text-vermilion">
+                    <Icon className="h-3.5 w-3.5 shrink-0" />
+                    <span className="text-sm font-extrabold tracking-tight text-charcoal sm:text-base">
+                      {value}
+                    </span>
+                  </div>
+                  <span className="mt-0.5 text-[11px] font-medium leading-snug text-charcoal/65 sm:text-xs">
+                    {label}
+                  </span>
+                </div>
+              ))}
+            </motion.div>
+          </motion.div>
+
+          {/* Right Column — Editorial Portrait of Dr. Joshua Agunbiade */}
+          <motion.div
+            initial={{ opacity: 0, scale: 1.03 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.12, ease: EDITORIAL_EASE }}
+            className="lg:col-span-5"
+          >
+            <div className="relative mx-auto w-full max-w-[460px] lg:max-w-none">
+              {/* Main Portrait Frame */}
+              <div className="relative overflow-hidden rounded-2xl bg-charcoal shadow-[0_24px_60px_rgba(25,25,25,0.18)] ring-1 ring-charcoal/15">
+                <div className="flex">
+                  {/* Portrait Photo Container */}
+                  <div className="relative aspect-[4/5] w-full flex-1 overflow-hidden bg-charcoal-soft">
+                    <Image
+                      src="/images/dr-joshua-hero.jpg"
+                      alt="Dr. Joshua Agunbiade — Founder & Lead Coach, The Upgrade Academy"
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 44vw"
+                      className="object-cover object-[center_10%]"
+                    />
+
+                    {/* Subtle top badge */}
+                    <div className="absolute top-4 left-4 z-10 inline-flex items-center gap-2 rounded-full bg-charcoal/80 px-3 py-1.5 backdrop-blur-md border border-warm-white/15">
+                      <span className="h-2 w-2 rounded-full bg-vermilion" />
+                      <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-warm-white">
+                        Lead Coach
+                      </span>
+                    </div>
+
+                    {/* Editorial bottom gradient scrim & nameplate */}
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal via-charcoal/85 to-transparent px-5 pt-20 pb-5 sm:px-6 sm:pb-6">
+                      <p className="font-editorial italic text-xs text-peach sm:text-sm">
+                        &ldquo;You will not remain where you started.&rdquo;
+                      </p>
+                      <div className="mt-2 flex items-end justify-between gap-3 border-t border-warm-white/15 pt-3">
+                        <div>
+                          <p className="text-base font-extrabold tracking-tight text-warm-white sm:text-lg">
+                            Dr. Joshua Agunbiade
+                          </p>
+                          <p className="text-xs font-medium text-warm-white/70">
+                            Founder &amp; Lead Coach • The Upgrade Academy
+                          </p>
+                        </div>
+                        <span className="shrink-0 rounded-md bg-vermilion/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-warm-white">
+                          Est. Vision
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Authentic Geometric TUA Brand Pattern Edge Accent */}
+                  <TuaPatternBand
+                    orientation="vertical"
+                    className="w-6 shrink-0 sm:w-8 border-l border-charcoal/20"
+                  />
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Subtle architectural bottom divider */}
+      <div className="mt-14 sm:mt-20">
+        <TuaPatternBand orientation="horizontal" className="h-3 opacity-95" />
+      </div>
+    </section>
+  );
+}
