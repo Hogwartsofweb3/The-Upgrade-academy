@@ -1,6 +1,8 @@
 import { HeroSection } from "@/components/HeroSection";
 import { Navbar } from "@/components/Navbar";
 import { ScrollProgress } from "@/components/ScrollProgress";
+import { TargetAudienceSection } from "@/components/TargetAudienceSection";
+import { VisionPillarsSection } from "@/components/VisionPillarsSection";
 
 export default function HomePage() {
   return (
@@ -9,6 +11,8 @@ export default function HomePage() {
       <Navbar />
       <main>
         <HeroSection />
+        <VisionPillarsSection />
+        <TargetAudienceSection />
       </main>
     </div>
   );
