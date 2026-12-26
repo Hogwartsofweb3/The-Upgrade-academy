@@ -74,13 +74,13 @@ export function HowItWorksSection() {
 
         {/* Horizontal 4-Step Numbered Rail */}
         <div className="relative mt-14">
-          {/* Desktop connecting rail line */}
+          {/* Desktop connecting rail line tucked cleanly behind cards */}
           <div
-            className="pointer-events-none absolute top-11 right-12 left-12 hidden h-[2px] bg-gradient-to-r from-charcoal/15 via-vermilion/40 to-charcoal/15 lg:block"
+            className="pointer-events-none absolute top-11 right-12 left-12 z-0 hidden h-[2px] bg-gradient-to-r from-charcoal/15 via-vermilion/40 to-charcoal/15 lg:block"
             aria-hidden="true"
           />
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          <div className="relative z-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {STEPS.map((step, idx) => {
               const Icon = step.icon;
               return (

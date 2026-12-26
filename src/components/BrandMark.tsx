@@ -111,14 +111,14 @@ export function TuaBrandSeal({
         <defs>
           <path
             id="tuaSealArc"
-            d="M 18,60 A 42,42 0 1,0 102,60"
+            d="M 13,54 A 47,47 0 1,0 107,54"
           />
         </defs>
         <text
           fill={textFill}
-          fontSize="9.5"
-          fontWeight="600"
-          letterSpacing="1.6"
+          fontSize="7.8"
+          fontWeight="700"
+          letterSpacing="1.2"
           className="uppercase"
         >
           <textPath href="#tuaSealArc" startOffset="50%" textAnchor="middle">
