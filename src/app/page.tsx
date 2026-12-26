@@ -1,3 +1,4 @@
+import { CurriculumCarousel } from "@/components/CurriculumCarousel";
 import { HeroSection } from "@/components/HeroSection";
 import { Navbar } from "@/components/Navbar";
 import { ScrollProgress } from "@/components/ScrollProgress";
@@ -13,6 +14,7 @@ export default function HomePage() {
         <HeroSection />
         <VisionPillarsSection />
         <TargetAudienceSection />
+        <CurriculumCarousel />
       </main>
     </div>
   );
