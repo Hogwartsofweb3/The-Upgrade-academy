@@ -89,14 +89,14 @@ export function HeroSection() {
               —built on structure, accountability, and timeless wisdom.
             </motion.p>
 
-            {/* Primary & Secondary CTAs — Single-line crisp across breakpoints */}
+            {/* Primary & Secondary CTAs — Single-line crisp & wrap-safe on 1024px tablets */}
             <motion.div
               variants={heroLineVariants}
-              className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4"
+              className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5"
             >
               <a
                 href="#apply"
-                className="group inline-flex h-[52px] items-center justify-center gap-2.5 whitespace-nowrap rounded-xl bg-vermilion px-7 text-sm font-bold text-warm-white shadow-[0_8px_24px_rgba(244,67,54,0.28)] transition-all duration-200 hover:bg-vermilion-dark hover:shadow-[0_10px_28px_rgba(244,67,54,0.36)] active:scale-[0.98] sm:text-base"
+                className="group inline-flex h-[52px] items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-vermilion px-5 text-sm font-bold text-warm-white shadow-[0_8px_24px_rgba(244,67,54,0.28)] transition-all duration-200 hover:bg-vermilion-dark hover:shadow-[0_10px_28px_rgba(244,67,54,0.36)] active:scale-[0.98] xl:px-7 xl:text-base"
               >
                 <span>Apply for the Next Cohort</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -104,7 +104,7 @@ export function HeroSection() {
 
               <a
                 href="#curriculum"
-                className="group inline-flex h-[52px] items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-charcoal/20 bg-warm-white-pure px-6 text-sm font-bold text-charcoal transition-all duration-200 hover:border-charcoal hover:bg-charcoal hover:text-warm-white active:scale-[0.98] sm:text-base"
+                className="group inline-flex h-[52px] items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-charcoal/20 bg-warm-white-pure px-5 text-sm font-bold text-charcoal transition-all duration-200 hover:border-charcoal hover:bg-charcoal hover:text-warm-white active:scale-[0.98] xl:px-6 xl:text-base"
               >
                 <BookOpen className="h-4 w-4 text-vermilion transition-colors group-hover:text-peach" />
                 <span>Explore 12-Month Curriculum</span>

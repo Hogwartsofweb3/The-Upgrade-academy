@@ -49,27 +49,27 @@ export function AboutCoachSection() {
             className="lg:col-span-5"
           >
             <div className="relative mx-auto max-w-[440px] lg:max-w-none overflow-hidden rounded-2xl border border-warm-white/12 bg-charcoal-soft shadow-2xl">
-              <div className="flex">
+              <div className="relative aspect-[4/5] w-full overflow-hidden">
+                <Image
+                  src="/images/dr-joshua-about.jpg"
+                  alt="Dr. Joshua Agunbiade speaking — Founder & Lead Coach of The Upgrade Academy"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover object-[66%_16%] scale-[1.14] origin-top"
+                />
+                {/* Authentic vertical TUA edge accent */}
                 <TuaPatternBand
                   orientation="vertical"
-                  className="w-5 shrink-0 sm:w-7"
+                  className="absolute inset-y-0 left-0 z-10 w-5 sm:w-7"
                 />
-                <div className="relative aspect-[4/5] w-full flex-1 overflow-hidden">
-                  <Image
-                    src="/images/dr-joshua-about.jpg"
-                    alt="Dr. Joshua Agunbiade speaking — Founder & Lead Coach of The Upgrade Academy"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover object-[66%_16%] scale-[1.14] origin-top"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal via-charcoal/85 to-transparent px-5 pt-20 pb-5">
-                    <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-peach">
-                      Jos, Nigeria &amp; Global
-                    </p>
-                    <p className="mt-1 text-lg font-extrabold text-warm-white">
-                      Dr. Joshua Agunbiade
-                    </p>
-                  </div>
+                {/* Bottom nameplate flush to card edge on all viewports */}
+                <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-charcoal via-charcoal/90 to-transparent pl-9 pr-5 pt-20 pb-5 sm:pl-12 sm:pr-6">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-peach">
+                    Jos, Nigeria &amp; Global
+                  </p>
+                  <p className="mt-1 text-lg font-extrabold text-warm-white">
+                    Dr. Joshua Agunbiade
+                  </p>
                 </div>
               </div>
             </div>
