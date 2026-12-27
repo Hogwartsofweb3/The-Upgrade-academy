@@ -235,7 +235,7 @@ export function buildMonthlyApplicantEmail(
             <p style="margin:0 0 6px;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#F44336;">
               Payment Receipt
             </p>
-            <p style="margin:3px 0;"><strong>Plan:</strong> Monthly Plan (Special Cohort Rate)</p>
+            <p style="margin:3px 0;"><strong>Plan:</strong> Monthly Plan</p>
             <p style="margin:3px 0;"><strong>Amount Paid:</strong> ${formattedAmount}</p>
             <p style="margin:3px 0;"><strong>Squad Reference:</strong> <span style="font-family:monospace;">${escapeHtml(data.transactionRef)}</span></p>
           </div>
@@ -249,7 +249,7 @@ export function buildMonthlyApplicantEmail(
 }
 
 /**
- * Branded Email #2: Annual Plan Applicants (₦90,000 / year)
+ * Branded Email #2: Annual Plan Applicants (₦80,000 / year)
  * Annual members receive full 12-month archive + Exclusive WhatsApp Community access.
  */
 export function buildYearlyApplicantEmail(

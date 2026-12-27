@@ -20,12 +20,11 @@ export const PRICING_PLANS: PricingPlan[] = [
   {
     id: "monthly",
     name: "Monthly Plan",
-    badge: "Special Cohort Rate • Save 25%",
+    badge: "Flexible Monthly Access",
     priceNaira: 7500,
-    originalPriceNaira: 10000,
     amountKobo: 750000,
     cadence: "/ month",
-    subLabel: "Reduced from ₦10,000 standard monthly rate",
+    subLabel: "Pay-as-you-go monthly rhythm (₦90,000 across 12 months)",
     description:
       "Commit one month at a time with access to that month's live Zoom teaching, podcast session, and private replay vault.",
     highlighted: false,
@@ -42,12 +41,12 @@ export const PRICING_PLANS: PricingPlan[] = [
   {
     id: "full-year",
     name: "Annual Plan",
-    badge: "Best Value • Complete 12 Months",
-    priceNaira: 90000,
-    originalPriceNaira: 120000,
-    amountKobo: 9000000,
+    badge: "Best Value • Save 11.1% (₦10,000)",
+    priceNaira: 80000,
+    originalPriceNaira: 90000,
+    amountKobo: 8000000,
     cadence: "/ year",
-    subLabel: "₦7,500/month equivalent • Save ₦30,000 vs standard rate",
+    subLabel: "11.11% off vs paying ₦7,500/month (₦90,000/yr)",
     description:
       "Uninterrupted 12-month mentorship access, including every live session, every podcast, the complete private recorded library, and our exclusive WhatsApp community.",
     highlighted: true,
@@ -57,10 +56,11 @@ export const PRICING_PLANS: PricingPlan[] = [
       "Full 12-Month Token Access to the Private Recorded Library",
       "Priority Access to Prior Recordings (if joining mid-year)",
       "Exclusive WhatsApp Community & Accountability Group (Annual Only)",
+      "Digital Certificate of Completion (for 12/12 session attendance)",
     ],
     ctaLabel: "Claim Annual Access",
     footnote:
-      "7-day full refund guarantee if no sessions or recordings have been accessed.",
+      "One-time annual payment saving you ₦10,000 (11.11%) compared to monthly renewals.",
   },
 ];
 

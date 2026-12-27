@@ -20,7 +20,7 @@ const FAQS = [
   },
   {
     q: "Is there a certificate?",
-    a: "No. The true certificate of completion is the measurable transformation, discipline, and clarity you experience by the end of the 12-month journey.",
+    a: "Yes. A digital Certificate of Completion is issued at the end of the 12-month journey to participants who attend all 12 monthly sessions.",
   },
   {
     q: "Can I join mid-year?",

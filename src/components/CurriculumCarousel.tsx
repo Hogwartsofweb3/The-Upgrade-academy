@@ -160,7 +160,7 @@ export function CurriculumCarousel() {
               12-Month Curriculum Explorer
             </span>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-charcoal sm:text-4xl lg:text-[2.65rem]">
-              Twelve Months of Deliberate Mastery
+              12 Months of Intentional Progress
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-charcoal/70 sm:text-base">
               Slide left to right through the Ordered Life roadmap.{" "}
