@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "The Upgrade Academy — The Ordered Life",
     description:
-      "A 12-month mentorship journey that upgrades your vision, relationships, and results. Limited to 100 seats per cohort.",
+      "A 12-month mentorship journey that upgrades your vision, relationships, and results. Open cohort enrollment — first come, first served.",
     type: "website",
     locale: "en_NG",
     siteName: "The Upgrade Academy",

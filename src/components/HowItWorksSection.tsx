@@ -58,15 +58,14 @@ export function HowItWorksSection() {
           viewport={VIEWPORT_ONCE}
           className="mx-auto max-w-2xl text-center"
         >
-          <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-vermilion">
-            <span className="h-[2px] w-5 bg-vermilion" />
+          <div className="mx-auto mb-3 h-[3px] w-10 rounded-full bg-vermilion" />
+          <h2 className="text-3xl font-extrabold tracking-tight text-charcoal sm:text-4xl lg:text-[2.85rem]">
             How It Works
-            <span className="h-[2px] w-5 bg-vermilion" />
-          </span>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-charcoal sm:text-4xl lg:text-[2.65rem]">
-            Four Steps to an Ordered Year
           </h2>
-          <p className="mt-3 text-sm text-charcoal/70 sm:text-base">
+          <h3 className="mt-2 text-lg font-bold tracking-tight text-charcoal/80 sm:text-xl">
+            Four Steps to an Ordered Year
+          </h3>
+          <p className="mt-2.5 text-sm leading-relaxed text-charcoal/65 sm:text-base">
             A streamlined, transparent enrollment path from application to your
             first live mentorship session.
           </p>

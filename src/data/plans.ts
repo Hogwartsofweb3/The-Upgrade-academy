@@ -1,10 +1,11 @@
-export type PlanId = "full-year" | "monthly" | "early-bird";
+export type PlanId = "monthly" | "full-year";
 
 export interface PricingPlan {
   id: PlanId;
   name: string;
   badge: string;
   priceNaira: number;
+  originalPriceNaira?: number;
   amountKobo: number;
   cadence: string;
   subLabel: string;
@@ -17,65 +18,49 @@ export interface PricingPlan {
 
 export const PRICING_PLANS: PricingPlan[] = [
   {
-    id: "early-bird",
-    name: "Early-Bird Entry",
-    badge: "Limited Early-Bird Tier",
+    id: "monthly",
+    name: "Monthly Plan",
+    badge: "Special Cohort Rate • Save 25%",
     priceNaira: 7500,
+    originalPriceNaira: 10000,
     amountKobo: 750000,
-    cadence: "/ first month",
-    subLabel: "Lock your cohort seat early",
+    cadence: "/ month",
+    subLabel: "Reduced from ₦10,000 standard monthly rate",
     description:
-      "Start your Ordered Life journey at the introductory early-bird rate for your opening month.",
+      "Commit one month at a time with full access to that month's live Zoom teaching, podcast session, and private replay vault.",
     highlighted: false,
     features: [
       "1 Live Interactive Zoom Q&A Session",
       "1 Monthly Deep-Dive Podcast Session",
-      "24–48 hr Recorded Replay Access",
+      "Private Token Access to Paid Month's Recordings (24–48 hrs post-live)",
       "Monthly Accountability Prompts & WhatsApp Onboarding",
     ],
-    ctaLabel: "Select Early-Bird Plan",
-    footnote: "Introductory rate for first month; renews at standard monthly or upgrade anytime.",
+    ctaLabel: "Select Monthly Plan",
+    footnote:
+      "Upgrade to the Annual Plan anytime by settling the balance via WhatsApp support.",
   },
   {
     id: "full-year",
-    name: "Full-Year Access",
-    badge: "Best Value • Save ₦30,000",
+    name: "Annual Plan",
+    badge: "Best Value • Complete 12 Months",
     priceNaira: 90000,
+    originalPriceNaira: 120000,
     amountKobo: 9000000,
     cadence: "/ year",
-    subLabel: "₦7,500/month equivalent • One-time payment",
+    subLabel: "₦7,500/month equivalent • Save ₦30,000 vs standard rate",
     description:
-      "Uninterrupted 12-month mentorship access—every live session, every podcast, and the complete archive.",
+      "Uninterrupted 12-month mentorship access—every live session, every podcast, and the complete private recorded library.",
     highlighted: true,
     features: [
       "All 12 Live Monthly Zoom Q&A Sessions",
       "All 12 Monthly Deep-Dive Podcast Sessions",
-      "Complete 12-Month Recorded Library Archive",
+      "Full 12-Month Token Access to the Private Recorded Library",
       "Priority Access to Prior Recordings (if joining mid-year)",
       "Full Year in The Upgrade Accountability Community",
     ],
-    ctaLabel: "Claim Full-Year Access",
-    footnote: "7-day full refund guarantee if no sessions or recordings have been accessed.",
-  },
-  {
-    id: "monthly",
-    name: "Monthly Rhythm",
-    badge: "Flexible Pay-As-You-Go",
-    priceNaira: 10000,
-    amountKobo: 1000000,
-    cadence: "/ month",
-    subLabel: "Renew month by month",
-    description:
-      "Commit one month at a time with full access to the current month's teaching, podcast, and reflection.",
-    highlighted: false,
-    features: [
-      "Current Month Live Zoom Q&A Session",
-      "Current Month Deep-Dive Podcast Session",
-      "Recorded Library Access for Paid Month",
-      "Discussion & Accountability Community Prompts",
-    ],
-    ctaLabel: "Select Monthly Plan",
-    footnote: "Upgrade to Full-Year Access anytime by paying the balance via WhatsApp support.",
+    ctaLabel: "Claim Annual Access",
+    footnote:
+      "7-day full refund guarantee if no sessions or recordings have been accessed.",
   },
 ];
 

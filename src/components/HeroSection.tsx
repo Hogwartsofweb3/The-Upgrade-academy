@@ -13,8 +13,8 @@ import {
 const TRUST_METRICS = [
   {
     icon: Users,
-    value: "100 Seats",
-    label: "Strict Cohort Cap",
+    value: "Open Cohort",
+    label: "First Come, First Served",
   },
   {
     icon: Video,

@@ -48,7 +48,7 @@ export function PricingSection({
         >
           <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-vermilion">
             <span className="h-[2px] w-5 bg-vermilion" />
-            Tuition &amp; Seat Availability
+            Tuition &amp; Enrollment Plans
             <span className="h-[2px] w-5 bg-vermilion" />
           </span>
 
@@ -62,7 +62,7 @@ export function PricingSection({
             cards accepted).
           </p>
 
-          {/* Elevated Urgency & 100-Seat Capacity Banner */}
+          {/* Open Capacity Banner — First Come, First Served */}
           <div className="mx-auto mt-7 inline-flex w-full max-w-2xl flex-col gap-3 rounded-2xl border border-peach bg-charcoal px-5 py-4 text-left text-warm-white shadow-lg sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-vermilion text-warm-white">
@@ -70,7 +70,7 @@ export function PricingSection({
               </div>
               <div>
                 <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-peach">
-                  Cohort Capacity: Limited to 100 Seats
+                  Open Cohort Enrollment • First Come, First Served
                 </p>
                 <p className="text-xs text-warm-white/80 sm:text-sm">
                   Registration closes 7 days before each cohort/month begins.
@@ -84,8 +84,8 @@ export function PricingSection({
           </div>
         </motion.div>
 
-        {/* Elevated 3-Column Pricing Comparison */}
-        <div className="mt-14 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3 lg:gap-7">
+        {/* Elevated 2-Card Centered Pricing Comparison (Monthly vs Annual) */}
+        <div className="mx-auto mt-14 grid max-w-4xl grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:gap-8">
           {PRICING_PLANS.map((plan, idx) => {
             const isSelected = selectedPlan === plan.id;
             const isFlagship = plan.highlighted;
@@ -103,12 +103,12 @@ export function PricingSection({
                 }}
                 className={`relative flex flex-col justify-between overflow-hidden rounded-3xl transition-all duration-300 ${
                   isFlagship
-                    ? "bg-charcoal text-warm-white ring-2 ring-vermilion shadow-[0_28px_70px_rgba(25,25,25,0.24)] lg:-mt-4 lg:mb-0"
-                    : "bg-white text-charcoal border border-charcoal/12 shadow-[0_10px_30px_rgba(25,25,25,0.05)] hover:border-charcoal/30 hover:shadow-[0_18px_42px_rgba(25,25,25,0.09)]"
+                    ? "bg-charcoal text-warm-white ring-2 ring-vermilion shadow-[0_28px_70px_rgba(25,25,25,0.24)]"
+                    : "bg-white text-charcoal border border-charcoal/14 shadow-[0_12px_34px_rgba(25,25,25,0.06)] hover:border-charcoal/35 hover:shadow-[0_18px_42px_rgba(25,25,25,0.1)]"
                 }`}
               >
-                {/* Top Vermilion accent stripe on flagship */}
-                {isFlagship && (
+                {/* Top Vermilion accent stripe on Annual flagship */}
+                {isFlagship ? (
                   <>
                     <div className="h-1.5 w-full bg-vermilion" />
                     <div
@@ -116,18 +116,18 @@ export function PricingSection({
                       aria-hidden="true"
                     />
                   </>
+                ) : (
+                  <div className="h-1.5 w-full bg-peach" />
                 )}
 
-                <div className="relative flex flex-1 flex-col p-6 sm:p-8">
+                <div className="relative flex flex-1 flex-col p-6 sm:p-8 lg:p-9">
                   {/* Top Badge */}
                   <div className="flex items-center justify-between gap-2">
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em] ${
                         isFlagship
                           ? "bg-vermilion text-warm-white"
-                          : plan.id === "early-bird"
-                          ? "bg-peach/65 text-charcoal"
-                          : "bg-charcoal/8 text-charcoal/75"
+                          : "bg-peach/65 text-charcoal"
                       }`}
                     >
                       {isFlagship && <Sparkles className="h-3 w-3" />}
@@ -145,23 +145,39 @@ export function PricingSection({
                     )}
                   </div>
 
-                  {/* Plan Title & Price */}
+                  {/* Plan Title & Price with Bracketed Strikethrough Anchor */}
                   <h3
-                    className={`mt-5 text-xl font-extrabold sm:text-2xl ${
+                    className={`mt-5 text-2xl font-extrabold ${
                       isFlagship ? "text-warm-white" : "text-charcoal"
                     }`}
                   >
                     {plan.name}
                   </h3>
 
-                  <div className="mt-4 flex items-baseline gap-1.5">
+                  <div className="mt-4 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                     <span
-                      className={`text-4xl font-extrabold tracking-tight sm:text-[2.75rem] ${
+                      className={`text-4xl font-extrabold tracking-tight sm:text-[2.85rem] ${
                         isFlagship ? "text-warm-white" : "text-charcoal"
                       }`}
                     >
                       {formatNaira(plan.priceNaira)}
                     </span>
+
+                    {plan.originalPriceNaira && (
+                      <span
+                        className={`text-base font-bold sm:text-lg ${
+                          isFlagship ? "text-warm-white/45" : "text-charcoal/45"
+                        }`}
+                        aria-label={`Standard price ${formatNaira(plan.originalPriceNaira)}`}
+                      >
+                        (
+                        <span className="line-through decoration-vermilion decoration-2">
+                          {formatNaira(plan.originalPriceNaira)}
+                        </span>
+                        )
+                      </span>
+                    )}
+
                     <span
                       className={`text-sm font-semibold ${
                         isFlagship ? "text-warm-white/65" : "text-charcoal/60"
@@ -172,7 +188,7 @@ export function PricingSection({
                   </div>
 
                   <p
-                    className={`mt-1.5 text-xs font-bold ${
+                    className={`mt-2 text-xs font-bold ${
                       isFlagship ? "text-peach" : "text-vermilion"
                     }`}
                   >
@@ -220,7 +236,7 @@ export function PricingSection({
                 </div>
 
                 {/* Card Footer CTA */}
-                <div className="relative px-6 pb-6 sm:px-8 sm:pb-8">
+                <div className="relative px-6 pb-6 sm:px-8 sm:pb-8 lg:px-9 lg:pb-9">
                   <button
                     type="button"
                     onClick={() => handleChoose(plan.id)}

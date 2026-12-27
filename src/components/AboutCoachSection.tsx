@@ -40,7 +40,7 @@ export function AboutCoachSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Left Portrait Frame (Swap src to /images/dr-joshua-about.jpg when ready) */}
+          {/* Left Portrait Frame */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -56,13 +56,13 @@ export function AboutCoachSection() {
                 />
                 <div className="relative aspect-[4/5] w-full flex-1 overflow-hidden">
                   <Image
-                    src="/images/dr-joshua-hero.jpg"
-                    alt="Dr. Joshua Agunbiade — Founder & Lead Coach of The Upgrade Academy"
+                    src="/images/dr-joshua-about.jpg"
+                    alt="Dr. Joshua Agunbiade speaking — Founder & Lead Coach of The Upgrade Academy"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover object-[center_12%]"
+                    className="object-cover object-[66%_16%] scale-[1.14] origin-top"
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal via-charcoal/70 to-transparent px-5 pt-16 pb-5">
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal via-charcoal/85 to-transparent px-5 pt-20 pb-5">
                     <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-peach">
                       Jos, Nigeria &amp; Global
                     </p>

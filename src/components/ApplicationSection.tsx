@@ -599,7 +599,7 @@ export function ApplicationSection({
                   Preferred Payment Plan{" "}
                   <span className="text-vermilion">*</span>
                 </span>
-                <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {PRICING_PLANS.map((plan) => {
                     const active = selectedPlan === plan.id;
                     return (
@@ -616,9 +616,20 @@ export function ApplicationSection({
                         <span className="text-xs font-extrabold uppercase tracking-wider text-charcoal">
                           {plan.name}
                         </span>
-                        <span className="mt-1 text-lg font-extrabold text-vermilion">
-                          {formatNaira(plan.priceNaira)}
-                        </span>
+                        <div className="mt-1 flex items-baseline gap-2">
+                          <span className="text-lg font-extrabold text-vermilion">
+                            {formatNaira(plan.priceNaira)}
+                          </span>
+                          {plan.originalPriceNaira && (
+                            <span className="text-xs font-bold text-charcoal/45">
+                              (
+                              <span className="line-through decoration-vermilion">
+                                {formatNaira(plan.originalPriceNaira)}
+                              </span>
+                              )
+                            </span>
+                          )}
+                        </div>
                         <span className="text-[11px] font-medium text-charcoal/60">
                           {plan.cadence}
                         </span>
