@@ -106,6 +106,7 @@ export function ApplicationSection({
   const [status, setStatus] = useState<CheckoutStatus>("idle");
   const [confirmedRef, setConfirmedRef] = useState<string>("");
   const [paymentNotice, setPaymentNotice] = useState<string>("");
+  const [showOptionalNotes, setShowOptionalNotes] = useState<boolean>(false);
 
   const activePlan = getPlanById(selectedPlan);
   const squadPublicKey = process.env.NEXT_PUBLIC_SQUAD_PUBLIC_KEY || "";
@@ -223,7 +224,7 @@ export function ApplicationSection({
   return (
     <section
       id="apply"
-      className="relative scroll-mt-[72px] bg-warm-white py-18 sm:py-24 lg:py-28 border-t border-charcoal/8"
+      className="relative scroll-mt-[72px] bg-warm-white py-12 sm:py-20 lg:py-24 border-t border-charcoal/8"
     >
       <Script
         src="https://checkout.squadco.com/widget/squad.min.js"
@@ -323,15 +324,21 @@ export function ApplicationSection({
               </div>
 
               <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <a
-                  href={whatsappOnboardingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-vermilion px-6 text-sm font-bold text-warm-white transition-all hover:bg-vermilion-dark"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>Join WhatsApp Onboarding</span>
-                </a>
+                {activePlan.id === "full-year" ? (
+                  <a
+                    href={whatsappOnboardingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-vermilion px-6 text-sm font-bold text-warm-white transition-all hover:bg-vermilion-dark"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    <span>Join Annual WhatsApp Community</span>
+                  </a>
+                ) : (
+                  <span className="inline-flex h-12 items-center justify-center rounded-xl bg-charcoal px-6 text-sm font-bold text-warm-white">
+                    Check Your Inbox for Your Private Vault Token
+                  </span>
+                )}
                 <button
                   type="button"
                   onClick={() => setStatus("idle")}
@@ -639,48 +646,79 @@ export function ApplicationSection({
                 </div>
               </div>
 
-              {/* 10. Why Do You Want to Join? (Optional) */}
+              {/* 10 & 11. Collapsible Optional Context & Special Needs (reduces checkout friction) */}
               <div className="mt-6">
-                <label
-                  htmlFor="whyJoin"
-                  className="block text-xs font-extrabold uppercase tracking-[0.12em] text-charcoal/80"
+                <button
+                  type="button"
+                  onClick={() => setShowOptionalNotes((v) => !v)}
+                  aria-expanded={showOptionalNotes}
+                  className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.12em] text-charcoal/75 transition-colors hover:text-vermilion"
                 >
-                  Why Do You Want to Join The Upgrade Academy?{" "}
-                  <span className="font-medium normal-case tracking-normal text-charcoal/50">
-                    (Optional, encouraged)
+                  <span className="flex h-5 w-5 items-center justify-center rounded-md border border-charcoal/20 bg-white text-sm leading-none">
+                    {showOptionalNotes ? "−" : "+"}
                   </span>
-                </label>
-                <textarea
-                  id="whyJoin"
-                  rows={3}
-                  placeholder="Share what an ordered, upgraded year looks like for you..."
-                  value={form.whyJoin}
-                  onChange={(e) => setForm({ ...form, whyJoin: e.target.value })}
-                  className={inputBase}
-                />
-              </div>
+                  <span>
+                    Add coaching context or special needs (optional)
+                  </span>
+                </button>
 
-              {/* 11. Questions or Special Needs (Optional) */}
-              <div className="mt-5">
-                <label
-                  htmlFor="specialNeeds"
-                  className="block text-xs font-extrabold uppercase tracking-[0.12em] text-charcoal/80"
-                >
-                  Any Questions or Special Needs?{" "}
-                  <span className="font-medium normal-case tracking-normal text-charcoal/50">
-                    (Optional)
-                  </span>
-                </label>
-                <textarea
-                  id="specialNeeds"
-                  rows={2}
-                  placeholder="Accessibility, timezone, or scheduling notes..."
-                  value={form.specialNeeds}
-                  onChange={(e) =>
-                    setForm({ ...form, specialNeeds: e.target.value })
-                  }
-                  className={inputBase}
-                />
+                <AnimatePresence initial={false}>
+                  {showOptionalNotes && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
+                      className="overflow-hidden"
+                    >
+                      <div className="mt-4 space-y-5">
+                        <div>
+                          <label
+                            htmlFor="whyJoin"
+                            className="block text-xs font-extrabold uppercase tracking-[0.12em] text-charcoal/80"
+                          >
+                            Why Do You Want to Join The Upgrade Academy?{" "}
+                            <span className="font-medium normal-case tracking-normal text-charcoal/50">
+                              (Optional)
+                            </span>
+                          </label>
+                          <textarea
+                            id="whyJoin"
+                            rows={3}
+                            placeholder="Share what an ordered, upgraded year looks like for you..."
+                            value={form.whyJoin}
+                            onChange={(e) =>
+                              setForm({ ...form, whyJoin: e.target.value })
+                            }
+                            className={inputBase}
+                          />
+                        </div>
+
+                        <div>
+                          <label
+                            htmlFor="specialNeeds"
+                            className="block text-xs font-extrabold uppercase tracking-[0.12em] text-charcoal/80"
+                          >
+                            Any Questions or Special Needs?{" "}
+                            <span className="font-medium normal-case tracking-normal text-charcoal/50">
+                              (Optional)
+                            </span>
+                          </label>
+                          <textarea
+                            id="specialNeeds"
+                            rows={2}
+                            placeholder="Accessibility, timezone, or scheduling notes..."
+                            value={form.specialNeeds}
+                            onChange={(e) =>
+                              setForm({ ...form, specialNeeds: e.target.value })
+                            }
+                            className={inputBase}
+                          />
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
 
               {/* Primary Submit CTA */}

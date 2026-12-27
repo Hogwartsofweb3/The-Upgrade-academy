@@ -32,7 +32,7 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-warm-white bg-editorial-grid pt-8 pb-16 sm:pt-12 sm:pb-24 lg:pt-16 lg:pb-28"
+      className="relative overflow-hidden bg-warm-white bg-editorial-grid pt-5 pb-12 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24"
     >
       {/* Subtle warm radial depth behind hero copy */}
       <div
@@ -41,7 +41,7 @@ export function HeroSection() {
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10 xl:gap-14">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-14">
           {/* Left Editorial Column */}
           <motion.div
             variants={heroStaggerContainer}
@@ -49,16 +49,16 @@ export function HeroSection() {
             animate="visible"
             className="lg:col-span-7 flex flex-col items-start"
           >
-            {/* Eyebrow Pills */}
+            {/* Eyebrow Pills (Compact single-line on mobile) */}
             <motion.div
               variants={heroLineVariants}
-              className="mb-6 flex flex-wrap items-center gap-2.5"
+              className="mb-4 flex flex-wrap items-center gap-2 sm:mb-6"
             >
-              <span className="inline-flex items-center gap-2 rounded-full bg-charcoal px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-warm-white">
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-charcoal px-3 py-1 text-[10px] font-bold uppercase tracking-[0.11em] text-warm-white sm:px-3.5 sm:py-1.5 sm:text-[11px] sm:tracking-[0.14em]">
                 <span className="h-1.5 w-1.5 rounded-full bg-vermilion" />
                 The Upgrade Academy • 12-Month Mentorship
               </span>
-              <span className="inline-flex items-center rounded-full bg-peach/70 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-charcoal">
+              <span className="hidden sm:inline-flex items-center rounded-full bg-peach/70 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-charcoal">
                 Become More.
               </span>
             </motion.div>
@@ -66,7 +66,7 @@ export function HeroSection() {
             {/* Monumental Editorial Headline */}
             <motion.h1
               variants={heroLineVariants}
-              className="text-[clamp(2.75rem,7vw,5.25rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-charcoal"
+              className="text-[clamp(2.5rem,7vw,5.25rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-charcoal"
             >
               The Ordered
               <br />
@@ -80,7 +80,7 @@ export function HeroSection() {
             {/* Editorial Tagline */}
             <motion.p
               variants={heroLineVariants}
-              className="mt-6 max-w-xl text-base leading-relaxed text-charcoal/75 sm:text-lg lg:text-[1.2rem]"
+              className="mt-4 max-w-xl text-sm leading-relaxed text-charcoal/75 sm:mt-6 sm:text-lg lg:text-[1.2rem]"
             >
               A 12-month mentorship journey that upgrades your{" "}
               <strong className="font-bold text-charcoal">vision</strong>,{" "}
@@ -89,14 +89,11 @@ export function HeroSection() {
               built on structure, accountability, and timeless wisdom.
             </motion.p>
 
-            {/* Primary & Secondary CTAs — Single-line crisp & wrap-safe on 1024px tablets */}
-            <motion.div
-              variants={heroLineVariants}
-              className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5"
-            >
+            {/* Primary & Secondary CTAs (Immediate opacity for instant Time-to-Interactive) */}
+            <div className="mt-6 flex w-full flex-col gap-2.5 sm:mt-8 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
               <a
                 href="#apply"
-                className="group inline-flex h-[52px] items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-vermilion px-5 text-sm font-bold text-warm-white shadow-[0_8px_24px_rgba(244,67,54,0.28)] transition-all duration-200 hover:bg-vermilion-dark hover:shadow-[0_10px_28px_rgba(244,67,54,0.36)] active:scale-[0.98] xl:px-7 xl:text-base"
+                className="group inline-flex h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-vermilion px-5 text-sm font-bold text-warm-white shadow-[0_8px_24px_rgba(244,67,54,0.28)] transition-all duration-200 hover:bg-vermilion-dark hover:shadow-[0_10px_28px_rgba(244,67,54,0.36)] active:scale-[0.98] sm:h-[52px] xl:px-7 xl:text-base"
               >
                 <span>Apply for the Next Cohort</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -104,17 +101,17 @@ export function HeroSection() {
 
               <a
                 href="#curriculum"
-                className="group inline-flex h-[52px] items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-charcoal/20 bg-warm-white-pure px-5 text-sm font-bold text-charcoal transition-all duration-200 hover:border-charcoal hover:bg-charcoal hover:text-warm-white active:scale-[0.98] xl:px-6 xl:text-base"
+                className="group inline-flex h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-charcoal/20 bg-warm-white-pure px-5 text-sm font-bold text-charcoal transition-all duration-200 hover:border-charcoal hover:bg-charcoal hover:text-warm-white active:scale-[0.98] sm:h-[52px] xl:px-6 xl:text-base"
               >
                 <BookOpen className="h-4 w-4 text-vermilion transition-colors group-hover:text-peach" />
                 <span>Explore 12-Month Curriculum</span>
               </a>
-            </motion.div>
+            </div>
 
             {/* Architectural Trust Strip */}
             <motion.div
               variants={heroLineVariants}
-              className="mt-10 grid w-full max-w-xl grid-cols-3 gap-3 border-t border-charcoal/12 pt-6 sm:gap-6"
+              className="mt-6 grid w-full max-w-xl grid-cols-3 gap-2.5 border-t border-charcoal/12 pt-5 sm:mt-9 sm:gap-6 sm:pt-6"
             >
               {TRUST_METRICS.map(({ icon: Icon, value, label }) => (
                 <div key={label} className="flex flex-col">

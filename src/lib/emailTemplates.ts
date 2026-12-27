@@ -31,6 +31,62 @@ function toWaMeLink(phone: string): string {
   return `https://wa.me/${digits}`;
 }
 
+const EMAIL_LOGO_SVG = `<svg width="34" height="34" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+  <path d="M8 10 H58 L43 27 H26 V45 H8 Z" fill="#F4F1E8" />
+  <path d="M8 52 H26 V57 C26 70.25 36.75 81 50 81 C63.25 81 74 70.25 74 57 V34 L55 53 H35 L77 10 H92 V57 C92 80.2 73.2 99 50 99 C26.8 99 8 80.2 8 57 Z" fill="#F44336" />
+</svg>`;
+
+function buildBrandedHeader(passLabel: string, headline: string): string {
+  return `
+      <tr>
+        <td style="background:#191919;padding:24px 28px;border-bottom:4px solid #F44336;">
+          <table width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+              <td valign="middle">
+                <table cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td valign="middle" style="padding-right:10px;">
+                      ${EMAIL_LOGO_SVG}
+                    </td>
+                    <td valign="middle" style="line-height:1.05;letter-spacing:-0.02em;color:#F4F1E8;">
+                      <div style="font-size:10px;font-weight:700;text-transform:uppercase;">THE</div>
+                      <div style="font-size:12px;font-weight:800;text-transform:uppercase;">UPGRADE</div>
+                      <div style="font-size:10px;font-weight:700;text-transform:uppercase;">ACADEMY</div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+              <td align="right" valign="middle">
+                <span style="display:inline-block;background:rgba(255,190,152,0.14);border:1px solid #FFBE98;color:#FFBE98;font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;padding:6px 11px;border-radius:999px;white-space:nowrap;">
+                  ${escapeHtml(passLabel)}
+                </span>
+              </td>
+            </tr>
+          </table>
+          <h1 style="margin:20px 0 0;color:#F4F1E8;font-size:22px;font-weight:800;letter-spacing:-0.02em;">
+            ${escapeHtml(headline)}
+          </h1>
+        </td>
+      </tr>`;
+}
+
+function buildBrandedFooter(): string {
+  return `
+      <tr>
+        <td style="background:#191919;padding:22px 28px;border-top:3px solid #FFBE98;color:#D6D2C7;font-size:12px;line-height:1.6;">
+          <p style="margin:0 0 8px;color:#FFBE98;font-style:italic;font-size:13px;">
+            &ldquo;You will not remain where you started.&rdquo;
+          </p>
+          <p style="margin:0 0 8px;color:#D6D2C7;">
+            <strong style="color:#F4F1E8;">Refund Policy:</strong> Full refund within 7 days of payment if no live sessions or recordings have been accessed.
+          </p>
+          <p style="margin:0;color:#A5A095;font-size:11px;">
+            The Upgrade Academy &bull; <a href="https://theupgradeacademy.com" style="color:#FFBE98;text-decoration:none;">theupgradeacademy.com</a>
+          </p>
+        </td>
+      </tr>`;
+}
+
 export function buildAdminDossierEmail(data: ApplicantDossier): {
   subject: string;
   html: string;
@@ -45,18 +101,9 @@ export function buildAdminDossierEmail(data: ApplicantDossier): {
 <html>
   <body style="margin:0;padding:24px;background-color:#F4F1E8;font-family:Arial,Helvetica,sans-serif;color:#191919;">
     <table width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;border-radius:16px;overflow:hidden;border:1px solid #E5E0D5;">
+      ${buildBrandedHeader("Verified Squad Enrollment", "New Applicant Dossier")}
       <tr>
-        <td style="background:#191919;padding:28px 32px;border-bottom:4px solid #F44336;">
-          <p style="margin:0;color:#FFBE98;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;">
-            The Upgrade Academy • Verified Squad Enrollment
-          </p>
-          <h1 style="margin:8px 0 0;color:#F4F1E8;font-size:22px;font-weight:800;">
-            New Applicant Dossier
-          </h1>
-        </td>
-      </tr>
-      <tr>
-        <td style="padding:28px 32px;">
+        <td style="padding:26px 28px;">
           <table width="100%" cellpadding="8" cellspacing="0" style="border-collapse:collapse;font-size:14px;">
             <tr style="border-bottom:1px solid #EFECE4;">
               <td style="font-weight:700;color:#666;width:38%;">Full Name</td>
@@ -123,6 +170,7 @@ export function buildAdminDossierEmail(data: ApplicantDossier): {
           }
         </td>
       </tr>
+      ${buildBrandedFooter()}
     </table>
   </body>
 </html>`,
@@ -130,12 +178,11 @@ export function buildAdminDossierEmail(data: ApplicantDossier): {
 }
 
 /**
- * Branded Email #1 — Monthly Plan Applicants (₦7,500 / month)
- * Sent from thevineglobal1@gmail.com
+ * Branded Email #1: Monthly Plan Applicants (₦7,500 / month)
+ * Monthly members receive live Zoom, podcast, and Private Media Vault access (NO WhatsApp group).
  */
 export function buildMonthlyApplicantEmail(
   data: ApplicantDossier,
-  whatsappCommunityUrl: string,
   portalUrl: string
 ): {
   subject: string;
@@ -144,74 +191,57 @@ export function buildMonthlyApplicantEmail(
   const formattedAmount = `₦${data.amountNaira.toLocaleString("en-NG")}`;
 
   return {
-    subject: `Welcome to The Ordered Life (Monthly Access): Your Private Login Token Inside`,
+    subject: `Welcome to The Ordered Life (Monthly Pass): Your Private Vault Token Inside`,
     html: `
 <!DOCTYPE html>
 <html>
   <body style="margin:0;padding:24px;background-color:#F4F1E8;font-family:Arial,Helvetica,sans-serif;color:#191919;">
     <table width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#FFFFFF;border-radius:16px;overflow:hidden;border:1px solid #E5E0D5;">
+      ${buildBrandedHeader("Monthly Mentorship Pass", "Your Monthly Seat Is Confirmed")}
       <tr>
-        <td style="background:#191919;padding:32px;border-bottom:4px solid #F44336;">
-          <p style="margin:0;color:#FFBE98;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;">
-            The Upgrade Academy • Monthly Mentorship Pass
-          </p>
-          <h1 style="margin:10px 0 0;color:#F4F1E8;font-size:24px;font-weight:800;">
-            Your Monthly Seat Is Confirmed
-          </h1>
-        </td>
-      </tr>
-      <tr>
-        <td style="padding:32px;">
+        <td style="padding:28px;">
           <p style="margin:0 0 14px;font-size:15px;line-height:1.6;">
             Dear <strong>${escapeHtml(data.fullName)}</strong>,
           </p>
-          <p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#333;">
+          <p style="margin:0 0 18px;font-size:14.5px;line-height:1.65;color:#333;">
             Welcome to <strong>The Ordered Life</strong> with Dr. Joshua Agunbiade. Your <strong>Monthly Plan</strong> payment has been verified, securing your access to this month&apos;s Live Zoom Q&amp;A, Deep-Dive Podcast Session, and our Private Recorded Media Vault.
           </p>
 
-          <!-- Private Media Vault Login Token Box -->
-          <div style="background:#191919;color:#F4F1E8;border-radius:12px;padding:20px 22px;margin-bottom:22px;border-left:4px solid #F44336;">
-            <p style="margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#FFBE98;">
-              Your Exclusive Media Vault Login Token (Monthly)
-            </p>
-            <p style="margin:6px 0 12px;font-family:monospace;font-size:20px;font-weight:800;letter-spacing:2px;color:#FFFFFF;">
-              ${escapeHtml(data.accessToken)}
-            </p>
-            <p style="margin:0 0 14px;font-size:12px;line-height:1.5;color:#D6D2C7;">
-              Use your registered email (<strong>${escapeHtml(data.email)}</strong>) and this personal token to sign into the Private Media Vault 24–48 hours after each live session.
-            </p>
-            <a href="${escapeHtml(portalUrl)}" style="display:inline-block;background:#F44336;color:#F4F1E8;text-decoration:none;font-weight:700;font-size:13px;padding:11px 20px;border-radius:8px;">
-              Open Private Media Vault →
-            </a>
-          </div>
+          <!-- Compact Personal Login Token Strip -->
+          <table width="100%" cellpadding="0" cellspacing="0" style="background:#FAF8F3;border:1px solid #E5E0D5;border-left:4px solid #F44336;border-radius:12px;margin-bottom:18px;">
+            <tr>
+              <td style="padding:14px 16px;">
+                <p style="margin:0;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#F44336;">
+                  Private Media Vault Token (Monthly)
+                </p>
+                <p style="margin:4px 0 0;font-family:monospace;font-size:17px;font-weight:800;letter-spacing:1.5px;color:#191919;">
+                  ${escapeHtml(data.accessToken)}
+                </p>
+              </td>
+              <td align="right" valign="middle" style="padding:14px 16px;">
+                <a href="${escapeHtml(portalUrl)}" style="display:inline-block;background:#F44336;color:#F4F1E8;text-decoration:none;font-weight:700;font-size:12px;padding:10px 16px;border-radius:8px;white-space:nowrap;">
+                  Open Vault →
+                </a>
+              </td>
+            </tr>
+          </table>
 
-          <!-- Strict Anti-Sharing Security Notice -->
-          <div style="background:#FFF4EC;border:1px solid #FFBE98;border-radius:10px;padding:14px 16px;margin-bottom:22px;font-size:12.5px;line-height:1.6;color:#191919;">
-            <strong>Exclusivity &amp; Security Notice:</strong> Your token is tied exclusively to your account and active on one device at a time. Links cannot be shared, and our media vault uses hardware-level playback protection (blocking screen recording and screenshots). Sharing your token will trigger automatic revocation.
-          </div>
+          <p style="margin:0 0 18px;font-size:12.5px;line-height:1.6;color:#555;">
+            Sign in with your registered email (<strong>${escapeHtml(data.email)}</strong>) and token above. Your token is strictly personal, limited to one active device at a time, and protected against link sharing and screen recording.
+          </p>
 
           <!-- Payment Receipt -->
-          <div style="background:#F4F1E8;border-radius:12px;padding:16px 20px;margin-bottom:22px;font-size:13.5px;">
-            <p style="margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#F44336;">
+          <div style="background:#F4F1E8;border-radius:12px;padding:15px 18px;font-size:13px;">
+            <p style="margin:0 0 6px;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#F44336;">
               Payment Receipt
             </p>
-            <p style="margin:4px 0;"><strong>Plan:</strong> Monthly Plan (Special Cohort Rate)</p>
-            <p style="margin:4px 0;"><strong>Amount Paid:</strong> ${formattedAmount}</p>
-            <p style="margin:4px 0;"><strong>Squad Reference:</strong> <span style="font-family:monospace;">${escapeHtml(data.transactionRef)}</span></p>
-            <p style="margin:8px 0 0;font-size:12px;color:#555;"><em>Note: Access covers your paid month. You can renew 3 days before the next month unlocks or upgrade to the Annual Plan anytime.</em></p>
+            <p style="margin:3px 0;"><strong>Plan:</strong> Monthly Plan (Special Cohort Rate)</p>
+            <p style="margin:3px 0;"><strong>Amount Paid:</strong> ${formattedAmount}</p>
+            <p style="margin:3px 0;"><strong>Squad Reference:</strong> <span style="font-family:monospace;">${escapeHtml(data.transactionRef)}</span></p>
           </div>
-
-          <a href="${escapeHtml(whatsappCommunityUrl)}" style="display:inline-block;background:#191919;color:#F4F1E8;text-decoration:none;font-weight:700;font-size:14px;padding:13px 22px;border-radius:10px;">
-            Join WhatsApp Cohort Onboarding →
-          </a>
-
-          <p style="margin:28px 0 0;padding-top:18px;border-top:1px solid #EFECE4;font-size:12px;line-height:1.6;color:#666;">
-            <strong>Questions or Upgrades?</strong> Reply to <a href="mailto:thevineglobal1@gmail.com" style="color:#F44336;">thevineglobal1@gmail.com</a>.<br/>
-            <strong>Refund Policy:</strong> Full refund within 7 days of payment if no live sessions or recordings have been accessed.<br/>
-            <em>&ldquo;You will not remain where you started.&rdquo;</em> | The Upgrade Academy
-          </p>
         </td>
       </tr>
+      ${buildBrandedFooter()}
     </table>
   </body>
 </html>`,
@@ -219,8 +249,8 @@ export function buildMonthlyApplicantEmail(
 }
 
 /**
- * Branded Email #2 — Annual / Full-Year Plan Applicants (₦90,000 / year)
- * Sent from thevineglobal1@gmail.com
+ * Branded Email #2: Annual Plan Applicants (₦90,000 / year)
+ * Annual members receive full 12-month archive + Exclusive WhatsApp Community access.
  */
 export function buildYearlyApplicantEmail(
   data: ApplicantDossier,
@@ -233,74 +263,71 @@ export function buildYearlyApplicantEmail(
   const formattedAmount = `₦${data.amountNaira.toLocaleString("en-NG")}`;
 
   return {
-    subject: `Welcome to The Ordered Life (Full-Year Access): Your 12-Month Vault Token Inside`,
+    subject: `Welcome to The Ordered Life (Annual Pass): Your 12-Month Vault Token Inside`,
     html: `
 <!DOCTYPE html>
 <html>
   <body style="margin:0;padding:24px;background-color:#F4F1E8;font-family:Arial,Helvetica,sans-serif;color:#191919;">
     <table width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#FFFFFF;border-radius:16px;overflow:hidden;border:1px solid #E5E0D5;">
+      ${buildBrandedHeader("Annual Cohort Pass", "Welcome to a Full Year of Structure")}
       <tr>
-        <td style="background:#191919;padding:34px 32px;border-bottom:4px solid #F44336;">
-          <p style="margin:0;color:#FFBE98;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;">
-            The Upgrade Academy • Full 12-Month Cohort Pass
-          </p>
-          <h1 style="margin:10px 0 0;color:#F4F1E8;font-size:25px;font-weight:800;">
-            Welcome to a Full Year of Structure
-          </h1>
-        </td>
-      </tr>
-      <tr>
-        <td style="padding:32px;">
+        <td style="padding:28px;">
           <p style="margin:0 0 14px;font-size:15px;line-height:1.6;">
             Dear <strong>${escapeHtml(data.fullName)}</strong>,
           </p>
-          <p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#333;">
-            Congratulations on committing to the complete 12-month journey of <strong>The Ordered Life</strong> led by Dr. Joshua Agunbiade. Your <strong>Annual Plan</strong> payment is verified, giving you uninterrupted access to all 12 Live Zoom Q&amp;As, all 12 Deep-Dive Podcasts, and the entire Private Recorded Library (including priority access to prior cohort recordings).
+          <p style="margin:0 0 18px;font-size:14.5px;line-height:1.65;color:#333;">
+            Congratulations on committing to the complete 12-month journey of <strong>The Ordered Life</strong> led by Dr. Joshua Agunbiade. Your <strong>Annual Plan</strong> payment is verified, granting you uninterrupted access to all 12 Live Zoom Q&amp;As, all 12 Deep-Dive Podcasts, the complete Private Recorded Library, and our exclusive Annual Members WhatsApp Community.
           </p>
 
-          <!-- Full-Year Private Media Vault Token Box -->
-          <div style="background:#191919;color:#F4F1E8;border-radius:12px;padding:22px;margin-bottom:22px;border-left:4px solid #F44336;">
-            <p style="margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#FFBE98;">
-              Your Exclusive 12-Month Media Vault Login Token
+          <!-- Compact Personal Login Token Strip -->
+          <table width="100%" cellpadding="0" cellspacing="0" style="background:#FAF8F3;border:1px solid #E5E0D5;border-left:4px solid #F44336;border-radius:12px;margin-bottom:18px;">
+            <tr>
+              <td style="padding:14px 16px;">
+                <p style="margin:0;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#F44336;">
+                  12-Month Media Vault Token (Annual)
+                </p>
+                <p style="margin:4px 0 0;font-family:monospace;font-size:17px;font-weight:800;letter-spacing:1.5px;color:#191919;">
+                  ${escapeHtml(data.accessToken)}
+                </p>
+              </td>
+              <td align="right" valign="middle" style="padding:14px 16px;">
+                <a href="${escapeHtml(portalUrl)}" style="display:inline-block;background:#F44336;color:#F4F1E8;text-decoration:none;font-weight:700;font-size:12px;padding:10px 16px;border-radius:8px;white-space:nowrap;">
+                  Open Vault →
+                </a>
+              </td>
+            </tr>
+          </table>
+
+          <p style="margin:0 0 18px;font-size:12.5px;line-height:1.6;color:#555;">
+            Sign in with your registered email (<strong>${escapeHtml(data.email)}</strong>) and token above. Your token is strictly personal, bound to one active playback device at a time, and protected against link sharing and screen recording.
+          </p>
+
+          <!-- Exclusive Annual WhatsApp Community Box -->
+          <div style="background:#FFF4EC;border:1px solid #FFBE98;border-radius:12px;padding:16px 18px;margin-bottom:18px;">
+            <p style="margin:0 0 6px;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#191919;">
+              Exclusive Annual Member Benefit
             </p>
-            <p style="margin:6px 0 12px;font-family:monospace;font-size:20px;font-weight:800;letter-spacing:2px;color:#FFFFFF;">
-              ${escapeHtml(data.accessToken)}
+            <p style="margin:0 0 12px;font-size:13px;line-height:1.55;color:#333;">
+              As an Annual Plan member, you have direct access to The Upgrade Academy WhatsApp Accountability Community.
             </p>
-            <p style="margin:0 0 14px;font-size:12px;line-height:1.5;color:#D6D2C7;">
-              Sign in with your registered email (<strong>${escapeHtml(data.email)}</strong>) and this personal token. Every new session unlocks automatically inside your private vault within 24–48 hours with no monthly renewals required.
-            </p>
-            <a href="${escapeHtml(portalUrl)}" style="display:inline-block;background:#F44336;color:#F4F1E8;text-decoration:none;font-weight:700;font-size:13px;padding:11px 20px;border-radius:8px;">
-              Access Your 12-Month Media Vault →
+            <a href="${escapeHtml(whatsappCommunityUrl)}" style="display:inline-block;background:#191919;color:#F4F1E8;text-decoration:none;font-weight:700;font-size:12.5px;padding:10px 18px;border-radius:8px;">
+              Join Annual WhatsApp Community →
             </a>
           </div>
 
-          <!-- Strict Anti-Sharing Security Notice -->
-          <div style="background:#FFF4EC;border:1px solid #FFBE98;border-radius:10px;padding:14px 16px;margin-bottom:22px;font-size:12.5px;line-height:1.6;color:#191919;">
-            <strong>Exclusivity &amp; Security Notice:</strong> Your Annual Vault Token is strictly personal and bound to one active playback session at a time. All video streams are protected against link sharing, screenshots, and screen recording. Unauthorized sharing will permanently suspend portal access.
-          </div>
-
           <!-- Payment Receipt -->
-          <div style="background:#F4F1E8;border-radius:12px;padding:16px 20px;margin-bottom:22px;font-size:13.5px;">
-            <p style="margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#F44336;">
+          <div style="background:#F4F1E8;border-radius:12px;padding:15px 18px;font-size:13px;">
+            <p style="margin:0 0 6px;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#F44336;">
               Annual Payment Receipt
             </p>
-            <p style="margin:4px 0;"><strong>Plan:</strong> Annual Plan (Complete 12-Month Access)</p>
-            <p style="margin:4px 0;"><strong>Amount Paid:</strong> ${formattedAmount}</p>
-            <p style="margin:4px 0;"><strong>Squad Reference:</strong> <span style="font-family:monospace;">${escapeHtml(data.transactionRef)}</span></p>
-            <p style="margin:4px 0;"><strong>Vault Entitlement:</strong> Full 12-Month Archive + Priority Past Recordings</p>
+            <p style="margin:3px 0;"><strong>Plan:</strong> Annual Plan (Complete 12-Month Access)</p>
+            <p style="margin:3px 0;"><strong>Amount Paid:</strong> ${formattedAmount}</p>
+            <p style="margin:3px 0;"><strong>Squad Reference:</strong> <span style="font-family:monospace;">${escapeHtml(data.transactionRef)}</span></p>
+            <p style="margin:3px 0;"><strong>Vault Entitlement:</strong> Full 12-Month Archive + Priority Past Recordings</p>
           </div>
-
-          <a href="${escapeHtml(whatsappCommunityUrl)}" style="display:inline-block;background:#191919;color:#F4F1E8;text-decoration:none;font-weight:700;font-size:14px;padding:13px 22px;border-radius:10px;">
-            Complete WhatsApp Community Onboarding →
-          </a>
-
-          <p style="margin:28px 0 0;padding-top:18px;border-top:1px solid #EFECE4;font-size:12px;line-height:1.6;color:#666;">
-            <strong>Dedicated Support:</strong> Reply directly to <a href="mailto:thevineglobal1@gmail.com" style="color:#F44336;">thevineglobal1@gmail.com</a>.<br/>
-            <strong>Refund Policy:</strong> Full refund within 7 days of payment if no live sessions or recordings have been accessed.<br/>
-            <em>&ldquo;You will not remain where you started.&rdquo;</em> | The Upgrade Academy
-          </p>
         </td>
       </tr>
+      ${buildBrandedFooter()}
     </table>
   </body>
 </html>`,
@@ -316,6 +343,6 @@ export function buildApplicantWelcomeEmail(
   html: string;
 } {
   return data.planId === "monthly"
-    ? buildMonthlyApplicantEmail(data, whatsappCommunityUrl, portalUrl)
+    ? buildMonthlyApplicantEmail(data, portalUrl)
     : buildYearlyApplicantEmail(data, whatsappCommunityUrl, portalUrl);
 }

@@ -27,17 +27,17 @@ export const PRICING_PLANS: PricingPlan[] = [
     cadence: "/ month",
     subLabel: "Reduced from ₦10,000 standard monthly rate",
     description:
-      "Commit one month at a time with full access to that month's live Zoom teaching, podcast session, and private replay vault.",
+      "Commit one month at a time with access to that month's live Zoom teaching, podcast session, and private replay vault.",
     highlighted: false,
     features: [
       "1 Live Interactive Zoom Q&A Session",
       "1 Monthly Deep-Dive Podcast Session",
       "Private Token Access to Paid Month's Recordings (24–48 hrs post-live)",
-      "Monthly Accountability Prompts & WhatsApp Onboarding",
+      "Monthly Accountability Prompts via Email",
     ],
     ctaLabel: "Select Monthly Plan",
     footnote:
-      "Upgrade to the Annual Plan anytime by settling the balance via WhatsApp support.",
+      "Note: The exclusive WhatsApp community group is reserved for Annual Plan members.",
   },
   {
     id: "full-year",
@@ -49,14 +49,14 @@ export const PRICING_PLANS: PricingPlan[] = [
     cadence: "/ year",
     subLabel: "₦7,500/month equivalent • Save ₦30,000 vs standard rate",
     description:
-      "Uninterrupted 12-month mentorship access, including every live session, every podcast, and the complete private recorded library.",
+      "Uninterrupted 12-month mentorship access, including every live session, every podcast, the complete private recorded library, and our exclusive WhatsApp community.",
     highlighted: true,
     features: [
       "All 12 Live Monthly Zoom Q&A Sessions",
       "All 12 Monthly Deep-Dive Podcast Sessions",
       "Full 12-Month Token Access to the Private Recorded Library",
       "Priority Access to Prior Recordings (if joining mid-year)",
-      "Full Year in The Upgrade Accountability Community",
+      "Exclusive WhatsApp Community & Accountability Group (Annual Only)",
     ],
     ctaLabel: "Claim Annual Access",
     footnote:

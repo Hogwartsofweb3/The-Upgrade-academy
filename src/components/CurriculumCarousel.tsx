@@ -143,7 +143,7 @@ export function CurriculumCarousel() {
   return (
     <section
       id="curriculum"
-      className="relative scroll-mt-[72px] bg-warm-white-pure py-18 sm:py-24 lg:py-28 border-y border-charcoal/8"
+      className="relative scroll-mt-[72px] bg-warm-white-pure py-12 sm:py-20 lg:py-24 border-y border-charcoal/8"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header + Manual Carousel Controls */}
@@ -198,13 +198,13 @@ export function CurriculumCarousel() {
           </div>
         </motion.div>
 
-        {/* Overview Cadence Bar */}
+        {/* Overview Cadence Bar (Compact 2x2 on mobile so January card sits in view) */}
         <motion.div
           variants={fadeUpVariants}
           initial="hidden"
           whileInView="visible"
           viewport={VIEWPORT_ONCE}
-          className="mt-8 grid grid-cols-1 gap-4 rounded-2xl bg-charcoal p-5 text-warm-white sm:grid-cols-2 lg:grid-cols-4 sm:p-6"
+          className="mt-6 grid grid-cols-2 gap-3 rounded-2xl bg-charcoal p-4 text-warm-white lg:grid-cols-4 sm:gap-4 sm:p-6"
         >
           {OVERVIEW_ITEMS.map(({ icon: Icon, label, value }) => (
             <div key={label} className="flex items-start gap-3">

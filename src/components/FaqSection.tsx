@@ -50,7 +50,7 @@ export function FaqSection() {
   return (
     <section
       id="faqs"
-      className="scroll-mt-[72px] bg-warm-white py-18 sm:py-24 lg:py-28"
+      className="scroll-mt-[72px] bg-warm-white py-12 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <motion.div

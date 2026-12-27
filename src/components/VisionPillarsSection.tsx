@@ -47,7 +47,7 @@ export function VisionPillarsSection() {
   return (
     <section className="relative">
       {/* Editorial Promise + Vision & Mission Split */}
-      <div className="bg-warm-white py-16 sm:py-24 lg:py-28">
+      <div className="bg-warm-white py-12 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Baskerville Pull-Quote */}
           <motion.div
@@ -130,7 +130,7 @@ export function VisionPillarsSection() {
       </div>
 
       {/* Three Commitment Pillars on Deep Charcoal (Brand Guide p. 8 U-Tab Silhouette) */}
-      <div className="relative overflow-hidden bg-charcoal bg-editorial-grid-dark py-18 text-warm-white sm:py-24 lg:py-28">
+      <div className="relative overflow-hidden bg-charcoal bg-editorial-grid-dark py-14 text-warm-white sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div
             variants={fadeUpVariants}

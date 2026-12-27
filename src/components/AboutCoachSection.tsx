@@ -36,7 +36,7 @@ export function AboutCoachSection() {
   return (
     <section
       id="about"
-      className="relative scroll-mt-[72px] overflow-hidden bg-charcoal bg-editorial-grid-dark py-18 text-warm-white sm:py-24 lg:py-28"
+      className="relative scroll-mt-[72px] overflow-hidden bg-charcoal bg-editorial-grid-dark py-12 text-warm-white sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
@@ -62,8 +62,8 @@ export function AboutCoachSection() {
                   orientation="vertical"
                   className="absolute inset-y-0 left-0 z-10 w-5 sm:w-7"
                 />
-                {/* Bottom nameplate flush to card edge on all viewports */}
-                <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-charcoal via-charcoal/90 to-transparent pl-9 pr-5 pt-20 pb-5 sm:pl-12 sm:pr-6">
+                {/* Bottom nameplate flush to card edge with solid base scrim */}
+                <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-charcoal from-35% via-charcoal/90 via-70% to-transparent pl-9 pr-5 pt-24 pb-6 sm:pl-12 sm:pr-6">
                   <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-peach">
                     Jos, Nigeria &amp; Global
                   </p>
@@ -118,7 +118,7 @@ export function AboutCoachSection() {
               <h3 className="text-xs font-extrabold uppercase tracking-[0.18em] text-peach">
                 Our Six Core Values
               </h3>
-              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
                 {CORE_VALUES.map((val) => (
                   <div
                     key={val.name}

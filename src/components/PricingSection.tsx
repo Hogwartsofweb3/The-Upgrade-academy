@@ -29,7 +29,7 @@ export function PricingSection({
   return (
     <section
       id="pricing"
-      className="relative scroll-mt-[72px] overflow-hidden bg-warm-white-pure py-18 sm:py-24 lg:py-28 border-t border-charcoal/8"
+      className="relative scroll-mt-[72px] overflow-hidden bg-warm-white-pure py-12 sm:py-20 lg:py-24 border-t border-charcoal/8"
     >
       {/* Subtle architectural warm glow */}
       <div
@@ -103,7 +103,7 @@ export function PricingSection({
                 }}
                 className={`relative flex flex-col justify-between overflow-hidden rounded-3xl transition-all duration-300 ${
                   isFlagship
-                    ? "bg-charcoal text-warm-white ring-2 ring-vermilion shadow-[0_28px_70px_rgba(25,25,25,0.24)]"
+                    ? "order-first md:order-none bg-charcoal text-warm-white ring-2 ring-vermilion shadow-[0_28px_70px_rgba(25,25,25,0.24)]"
                     : "bg-white text-charcoal border border-charcoal/14 shadow-[0_12px_34px_rgba(25,25,25,0.06)] hover:border-charcoal/35 hover:shadow-[0_18px_42px_rgba(25,25,25,0.1)]"
                 }`}
               >
