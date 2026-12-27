@@ -165,9 +165,9 @@ export function CurriculumCarousel() {
             <p className="mt-3 text-sm leading-relaxed text-charcoal/70 sm:text-base">
               Slide left to right through the Ordered Life roadmap.{" "}
               <strong className="font-bold text-charcoal">
-                January and February are open now
-              </strong>
-              —each subsequent month unlocks automatically 3 days before the
+                January is open now.
+              </strong>{" "}
+              Each subsequent month unlocks automatically 3 days before the
               previous month ends.
             </p>
           </div>

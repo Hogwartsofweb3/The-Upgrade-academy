@@ -167,7 +167,7 @@ export function FooterSection() {
             </div>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-warm-white/70">
               A personal development and coaching institution founded by Dr.
-              Joshua Agunbiade—equipping growth-minded individuals with
+              Joshua Agunbiade, equipping growth-minded individuals with
               structure, practical wisdom, and accountability to become more.
             </p>
             <a
@@ -252,7 +252,7 @@ export function FooterSection() {
               <span
                 role="img"
                 aria-label="LinkedIn (Coming soon)"
-                title="LinkedIn — Coming Soon"
+                title="LinkedIn (Coming Soon)"
                 className="inline-flex h-11 w-11 cursor-not-allowed items-center justify-center rounded-xl border border-warm-white/10 bg-warm-white/[0.02] text-warm-white/35"
               >
                 <LinkedInIcon className="h-[18px] w-[18px]" />

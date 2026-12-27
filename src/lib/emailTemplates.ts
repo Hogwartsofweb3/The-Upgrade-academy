@@ -39,7 +39,7 @@ export function buildAdminDossierEmail(data: ApplicantDossier): {
   const formattedAmount = `₦${data.amountNaira.toLocaleString("en-NG")}`;
 
   return {
-    subject: `[Verified Enrollment] ${data.fullName} — ${data.planName} (${formattedAmount})`,
+    subject: `[Verified Enrollment] ${data.fullName} | ${data.planName} (${formattedAmount})`,
     html: `
 <!DOCTYPE html>
 <html>
@@ -144,7 +144,7 @@ export function buildMonthlyApplicantEmail(
   const formattedAmount = `₦${data.amountNaira.toLocaleString("en-NG")}`;
 
   return {
-    subject: `Welcome to The Ordered Life (Monthly Access) — Your Private Login Token Inside`,
+    subject: `Welcome to The Ordered Life (Monthly Access): Your Private Login Token Inside`,
     html: `
 <!DOCTYPE html>
 <html>
@@ -208,7 +208,7 @@ export function buildMonthlyApplicantEmail(
           <p style="margin:28px 0 0;padding-top:18px;border-top:1px solid #EFECE4;font-size:12px;line-height:1.6;color:#666;">
             <strong>Questions or Upgrades?</strong> Reply to <a href="mailto:thevineglobal1@gmail.com" style="color:#F44336;">thevineglobal1@gmail.com</a>.<br/>
             <strong>Refund Policy:</strong> Full refund within 7 days of payment if no live sessions or recordings have been accessed.<br/>
-            <em>&ldquo;You will not remain where you started.&rdquo;</em> — The Upgrade Academy
+            <em>&ldquo;You will not remain where you started.&rdquo;</em> | The Upgrade Academy
           </p>
         </td>
       </tr>
@@ -233,7 +233,7 @@ export function buildYearlyApplicantEmail(
   const formattedAmount = `₦${data.amountNaira.toLocaleString("en-NG")}`;
 
   return {
-    subject: `Welcome to The Ordered Life (Full-Year Access) — Your 12-Month Vault Token Inside`,
+    subject: `Welcome to The Ordered Life (Full-Year Access): Your 12-Month Vault Token Inside`,
     html: `
 <!DOCTYPE html>
 <html>
@@ -255,7 +255,7 @@ export function buildYearlyApplicantEmail(
             Dear <strong>${escapeHtml(data.fullName)}</strong>,
           </p>
           <p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#333;">
-            Congratulations on committing to the complete 12-month journey of <strong>The Ordered Life</strong> led by Dr. Joshua Agunbiade. Your <strong>Annual Plan</strong> payment is verified—giving you uninterrupted access to all 12 Live Zoom Q&amp;As, all 12 Deep-Dive Podcasts, and the entire Private Recorded Library (including priority access to prior cohort recordings).
+            Congratulations on committing to the complete 12-month journey of <strong>The Ordered Life</strong> led by Dr. Joshua Agunbiade. Your <strong>Annual Plan</strong> payment is verified, giving you uninterrupted access to all 12 Live Zoom Q&amp;As, all 12 Deep-Dive Podcasts, and the entire Private Recorded Library (including priority access to prior cohort recordings).
           </p>
 
           <!-- Full-Year Private Media Vault Token Box -->
@@ -267,7 +267,7 @@ export function buildYearlyApplicantEmail(
               ${escapeHtml(data.accessToken)}
             </p>
             <p style="margin:0 0 14px;font-size:12px;line-height:1.5;color:#D6D2C7;">
-              Sign in with your registered email (<strong>${escapeHtml(data.email)}</strong>) and this personal token. Every new session unlocks automatically inside your private vault within 24–48 hours—no monthly renewals required.
+              Sign in with your registered email (<strong>${escapeHtml(data.email)}</strong>) and this personal token. Every new session unlocks automatically inside your private vault within 24–48 hours with no monthly renewals required.
             </p>
             <a href="${escapeHtml(portalUrl)}" style="display:inline-block;background:#F44336;color:#F4F1E8;text-decoration:none;font-weight:700;font-size:13px;padding:11px 20px;border-radius:8px;">
               Access Your 12-Month Media Vault →
@@ -297,7 +297,7 @@ export function buildYearlyApplicantEmail(
           <p style="margin:28px 0 0;padding-top:18px;border-top:1px solid #EFECE4;font-size:12px;line-height:1.6;color:#666;">
             <strong>Dedicated Support:</strong> Reply directly to <a href="mailto:thevineglobal1@gmail.com" style="color:#F44336;">thevineglobal1@gmail.com</a>.<br/>
             <strong>Refund Policy:</strong> Full refund within 7 days of payment if no live sessions or recordings have been accessed.<br/>
-            <em>&ldquo;You will not remain where you started.&rdquo;</em> — The Upgrade Academy
+            <em>&ldquo;You will not remain where you started.&rdquo;</em> | The Upgrade Academy
           </p>
         </td>
       </tr>

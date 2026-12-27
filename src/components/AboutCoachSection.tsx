@@ -52,7 +52,7 @@ export function AboutCoachSection() {
               <div className="relative aspect-[4/5] w-full overflow-hidden">
                 <Image
                   src="/images/dr-joshua-about.jpg"
-                  alt="Dr. Joshua Agunbiade speaking — Founder & Lead Coach of The Upgrade Academy"
+                  alt="Dr. Joshua Agunbiade speaking, Founder & Lead Coach of The Upgrade Academy"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover object-[66%_16%] scale-[1.14] origin-top"
@@ -106,7 +106,7 @@ export function AboutCoachSection() {
               <p>
                 Through <strong className="text-warm-white">The Ordered Life</strong>,
                 Dr. Joshua Agunbiade translates that conviction into a
-                disciplined 12-month mentorship ecosystem—grounded in faith and
+                disciplined 12-month mentorship ecosystem, grounded in faith and
                 timeless principles, yet welcoming growth-minded leaders from
                 every background who are ready to move from potential to
                 measurable personal transformation.

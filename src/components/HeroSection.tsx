@@ -85,8 +85,8 @@ export function HeroSection() {
               A 12-month mentorship journey that upgrades your{" "}
               <strong className="font-bold text-charcoal">vision</strong>,{" "}
               <strong className="font-bold text-charcoal">relationships</strong>,
-              and <strong className="font-bold text-charcoal">results</strong>
-              —built on structure, accountability, and timeless wisdom.
+              and <strong className="font-bold text-charcoal">results</strong>,
+              built on structure, accountability, and timeless wisdom.
             </motion.p>
 
             {/* Primary & Secondary CTAs — Single-line crisp & wrap-safe on 1024px tablets */}
@@ -147,7 +147,7 @@ export function HeroSection() {
                   <div className="relative aspect-[4/5] w-full flex-1 overflow-hidden bg-charcoal-soft">
                     <Image
                       src="/images/dr-joshua-hero.jpg"
-                      alt="Dr. Joshua Agunbiade — Founder & Lead Coach, The Upgrade Academy"
+                      alt="Dr. Joshua Agunbiade, Founder & Lead Coach, The Upgrade Academy"
                       fill
                       priority
                       sizes="(max-width: 1024px) 100vw, 44vw"

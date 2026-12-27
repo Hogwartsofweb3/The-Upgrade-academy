@@ -25,7 +25,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "The Upgrade Academy — The Ordered Life | 12-Month Mentorship",
+  title: "The Upgrade Academy | The Ordered Life (12-Month Mentorship)",
   description:
     "A 12-month structured mentorship journey founded by Dr. Joshua Agunbiade that upgrades your vision, relationships, discipline, and results. Become More.",
   keywords: [
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
     "Leadership Coaching",
   ],
   openGraph: {
-    title: "The Upgrade Academy — The Ordered Life",
+    title: "The Upgrade Academy | The Ordered Life",
     description:
-      "A 12-month mentorship journey that upgrades your vision, relationships, and results. Open cohort enrollment — first come, first served.",
+      "A 12-month mentorship journey that upgrades your vision, relationships, and results. Open cohort enrollment, first come, first served.",
     type: "website",
     locale: "en_NG",
     siteName: "The Upgrade Academy",

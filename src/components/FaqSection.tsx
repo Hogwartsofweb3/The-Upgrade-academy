@@ -8,7 +8,7 @@ import { EDITORIAL_EASE, VIEWPORT_ONCE, fadeUpVariants } from "@/lib/motion";
 const FAQS = [
   {
     q: "Will I get access to recordings?",
-    a: "Yes—all live Zoom sessions are recorded and uploaded to the member library within 24–48 hours so you can revisit key lessons or catch up across timezones.",
+    a: "Yes. All live Zoom sessions are recorded and uploaded to the member library within 24–48 hours so you can revisit key lessons or catch up across timezones.",
   },
   {
     q: "What is the refund policy?",
@@ -20,7 +20,7 @@ const FAQS = [
   },
   {
     q: "Is there a certificate?",
-    a: "No—the true certificate of completion is the measurable transformation, discipline, and clarity you experience by the end of the 12-month journey.",
+    a: "No. The true certificate of completion is the measurable transformation, discipline, and clarity you experience by the end of the 12-month journey.",
   },
   {
     q: "Can I join mid-year?",
@@ -40,7 +40,7 @@ const FAQS = [
   },
   {
     q: "Can I upgrade from the Monthly Plan to Full-Year Access later?",
-    a: "Yes—simply reach out via our official WhatsApp support line to pay the balance and unlock full annual access with the complete recorded library.",
+    a: "Yes. Simply reach out via our official WhatsApp support line to pay the balance and unlock full annual access with the complete recorded library.",
   },
 ] as const;
 

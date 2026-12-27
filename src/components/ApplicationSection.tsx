@@ -270,7 +270,7 @@ export function ApplicationSection({
               <p className="mt-0.5 text-base font-extrabold">
                 {activePlan.name}{" "}
                 <span className="text-vermilion">
-                  — {formatNaira(activePlan.priceNaira)}
+                  ({formatNaira(activePlan.priceNaira)})
                 </span>{" "}
                 <span className="text-xs font-medium text-warm-white/65">
                   {activePlan.cadence}

@@ -49,7 +49,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     cadence: "/ year",
     subLabel: "₦7,500/month equivalent • Save ₦30,000 vs standard rate",
     description:
-      "Uninterrupted 12-month mentorship access—every live session, every podcast, and the complete private recorded library.",
+      "Uninterrupted 12-month mentorship access, including every live session, every podcast, and the complete private recorded library.",
     highlighted: true,
     features: [
       "All 12 Live Monthly Zoom Q&A Sessions",

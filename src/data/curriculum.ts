@@ -11,7 +11,7 @@ export interface CurriculumMonth {
 }
 
 export const COHORT_YEAR = 2027;
-export const ALWAYS_OPEN_MONTHS = new Set<number>([1, 2]); // January & February open from launch
+export const ALWAYS_OPEN_MONTHS = new Set<number>([1]); // Only January is open at launch; Feb–Dec unlock 3 days before each month begins
 export const UNLOCK_DAYS_BEFORE_MONTH_END = 3;
 
 export const CURRICULUM_MONTHS: CurriculumMonth[] = [
@@ -66,9 +66,9 @@ export const CURRICULUM_MONTHS: CurriculumMonth[] = [
     shortName: "Mar",
     title: "The Leverage of Men",
     teaser:
-      "Understand how destiny moves through people—building high-trust alliances, honor, and strategic community.",
+      "Understand how destiny moves through people by building high-trust alliances, honor, and strategic community.",
     summary:
-      "No significant assignment is built in isolation. March unpacks the spiritual and practical laws of human leverage—how to discern, honor, serve, and build mutually elevating relationships.",
+      "No significant assignment is built in isolation. March unpacks the spiritual and practical laws of human leverage: how to discern, honor, serve, and build mutually elevating relationships.",
     outcomes: [
       "Map your core relational ecosystem and key growth gaps",
       "Practice value-first networking rooted in integrity, not manipulation",
@@ -90,7 +90,7 @@ export const CURRICULUM_MONTHS: CurriculumMonth[] = [
     teaser:
       "Build repeatable personal, financial, and operational systems that keep excellence consistent under pressure.",
     summary:
-      "Chaos is expensive. April focuses on translating discipline into structure—putting your personal finances, workspace, commitments, and daily workflows into clean, repeatable order.",
+      "Chaos is expensive. April focuses on translating discipline into structure, putting your personal finances, workspace, commitments, and daily workflows into clean, repeatable order.",
     outcomes: [
       "Establish a simple personal financial stewardship & tracking ledger",
       "Create repeatable checklists for your highest-value weekly outputs",
@@ -112,7 +112,7 @@ export const CURRICULUM_MONTHS: CurriculumMonth[] = [
     teaser:
       "Navigate loyalty, boundaries, outgrowing old circles, and carrying the true weight of healthy friendship.",
     summary:
-      "Your inner circle quietly sets the ceiling of your character and ambition. May addresses the real tensions of adult friendship—conflict resolution, loyalty, healthy boundaries, and intentional fellowship.",
+      "Your inner circle quietly sets the ceiling of your character and ambition. May addresses the real tensions of adult friendship: conflict resolution, loyalty, healthy boundaries, and intentional fellowship.",
     outcomes: [
       "Clarify healthy relational boundaries without bitterness",
       "Distinguish between seasonal acquaintances and covenant peers",
@@ -178,7 +178,7 @@ export const CURRICULUM_MONTHS: CurriculumMonth[] = [
     teaser:
       "Learn how to attract, honor, and draw wisdom from seasoned guides who have walked the road ahead.",
     summary:
-      "Mentorship compresses decades into years—when approached with humility and preparation. August equips you to become a high-capacity mentee who earns access, asks sharper questions, and implements swiftly.",
+      "Mentorship compresses decades into years when approached with humility and preparation. August equips you to become a high-capacity mentee who earns access, asks sharper questions, and implements swiftly.",
     outcomes: [
       "Understand the posture and preparation that attract true mentors",
       "Formulate high-signal questions that unlock practical wisdom",
@@ -198,7 +198,7 @@ export const CURRICULUM_MONTHS: CurriculumMonth[] = [
     shortName: "Sep",
     title: "Rewards: Celebrating Wins and Losses",
     teaser:
-      "Develop emotional resilience—honoring milestones with gratitude while extracting gold from setbacks.",
+      "Develop emotional resilience by honoring milestones with gratitude while extracting gold from setbacks.",
     summary:
       "Maturity is tested equally by victory and failure. September trains you to celebrate progress without complacency and process disappointments without losing conviction or momentum.",
     outcomes: [
@@ -220,7 +220,7 @@ export const CURRICULUM_MONTHS: CurriculumMonth[] = [
     shortName: "Oct",
     title: "Learning How to Learn",
     teaser:
-      "Upgrade your cognitive edge—reading deeply, synthesizing knowledge, and converting insight into skill.",
+      "Upgrade your cognitive edge by reading deeply, synthesizing knowledge, and converting insight into skill.",
     summary:
       "In a rapidly shifting world, your rate of learning determines your rate of relevance. October gives you practical systems for active reading, note synthesis, deliberate practice, and lifelong intellectual growth.",
     outcomes: [
@@ -264,9 +264,9 @@ export const CURRICULUM_MONTHS: CurriculumMonth[] = [
     shortName: "Dec",
     title: "Reflections: Insight, Hindsight & the Power of Foresight",
     teaser:
-      "Close the year with executive clarity—auditing your growth and stepping into the next season upgraded.",
+      "Close the year with executive clarity, auditing your growth and stepping into the next season upgraded.",
     summary:
-      "Unexamined experience rarely produces wisdom. December guides you through a comprehensive annual reflection—harvesting hindsight, sharpening present insight, and casting bold foresight for the years ahead.",
+      "Unexamined experience rarely produces wisdom. December guides you through a comprehensive annual reflection: harvesting hindsight, sharpening present insight, and casting bold foresight for the years ahead.",
     outcomes: [
       "Complete your Annual Ordered Life Audit across all 6 core values",
       "Document key lessons, breakthroughs, and character shifts",

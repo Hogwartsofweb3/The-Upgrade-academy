@@ -95,7 +95,7 @@ export function VisionPillarsSection() {
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-charcoal/75 sm:text-base">
                 To raise a generation of disciplined, purpose-driven individuals
-                who navigate life, work, and relationships with clarity—living
+                who navigate life, work, and relationships with clarity, living
                 ordered lives that lead effectively and produce lasting fruit.
               </p>
             </motion.article>
@@ -121,7 +121,7 @@ export function VisionPillarsSection() {
               <p className="mt-3 text-sm leading-relaxed text-charcoal/75 sm:text-base">
                 To deliver an accessible, structured 12-month coaching journey
                 combining practical tools, honest accountability, and timeless
-                wisdom—bridging the gap between raw potential and measurable
+                wisdom, bridging the gap between raw potential and measurable
                 personal transformation.
               </p>
             </motion.article>

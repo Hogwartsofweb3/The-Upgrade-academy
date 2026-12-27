@@ -175,7 +175,9 @@ export async function POST(request: Request) {
     const resend = new Resend(resendApiKey);
     const fromEmail =
       process.env.RESEND_FROM_EMAIL ||
-      "The Upgrade Academy <thevineglobal1@gmail.com>";
+      "The Upgrade Academy <onboarding@theupgradeacademy.com>";
+    const replyToEmail =
+      process.env.RESEND_REPLY_TO_EMAIL || "thevineglobal1@gmail.com";
     const adminEmail =
       process.env.ADMIN_NOTIFICATION_EMAIL || "thevineglobal1@gmail.com";
     const whatsappCommunityUrl =
@@ -195,6 +197,7 @@ export async function POST(request: Request) {
     const emailTasks: Promise<unknown>[] = [
       resend.emails.send({
         from: fromEmail,
+        replyTo: replyToEmail,
         to: [adminEmail],
         subject: adminMsg.subject,
         html: adminMsg.html,
@@ -205,6 +208,7 @@ export async function POST(request: Request) {
       emailTasks.push(
         resend.emails.send({
           from: fromEmail,
+          replyTo: replyToEmail,
           to: [dossier.email],
           subject: applicantMsg.subject,
           html: applicantMsg.html,
