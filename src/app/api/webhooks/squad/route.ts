@@ -127,7 +127,7 @@ export async function POST(request: Request) {
     (bodyObj.metadata as Record<string, unknown> | undefined) ??
     {};
 
-  const planId = String(meta.planId ?? "full-year");
+  const planId = String(meta.planId ?? "full-year") === "monthly" ? "monthly" : "full-year";
   const matchedPlan = PRICING_PLANS.find((p) => p.id === planId);
 
   // Squad verify endpoint may return transaction_amount in kobo or naira depending on API version
@@ -144,6 +144,10 @@ export async function POST(request: Request) {
     );
   }
 
+  // Generate a cryptographically random personal vault token (TUA-M-... or TUA-Y-...)
+  const tokenPrefix = planId === "monthly" ? "TUA-M" : "TUA-Y";
+  const accessToken = `${tokenPrefix}-${crypto.randomBytes(6).toString("hex").toUpperCase()}`;
+
   const dossier: ApplicantDossier = {
     fullName: String(meta.fullName ?? "Applicant"),
     email: String(meta.email ?? verifyJson.data?.email ?? ""),
@@ -154,9 +158,11 @@ export async function POST(request: Request) {
     upgradeAreas: String(meta.upgradeAreas ?? ""),
     whyJoin: String(meta.whyJoin ?? ""),
     hearAbout: String(meta.hearAbout ?? ""),
+    planId,
     planName: matchedPlan?.name ?? String(meta.planName ?? "The Ordered Life"),
     amountNaira: matchedPlan?.priceNaira ?? Math.round(rawAmount / 100),
     transactionRef,
+    accessToken,
     specialNeeds: String(meta.specialNeeds ?? ""),
   };
 
@@ -169,15 +175,22 @@ export async function POST(request: Request) {
     const resend = new Resend(resendApiKey);
     const fromEmail =
       process.env.RESEND_FROM_EMAIL ||
-      "The Upgrade Academy <onboarding@theupgradeacademy.com>";
+      "The Upgrade Academy <thevineglobal1@gmail.com>";
     const adminEmail =
-      process.env.ADMIN_NOTIFICATION_EMAIL || "contact@theupgradeacademy.com";
+      process.env.ADMIN_NOTIFICATION_EMAIL || "thevineglobal1@gmail.com";
     const whatsappCommunityUrl =
       process.env.NEXT_PUBLIC_WHATSAPP_COMMUNITY_URL ||
       "https://wa.me/2349072453234";
+    const portalUrl =
+      process.env.NEXT_PUBLIC_MEDIA_PORTAL_URL ||
+      "https://theupgradeacademy.com/portal";
 
     const adminMsg = buildAdminDossierEmail(dossier);
-    const applicantMsg = buildApplicantWelcomeEmail(dossier, whatsappCommunityUrl);
+    const applicantMsg = buildApplicantWelcomeEmail(
+      dossier,
+      whatsappCommunityUrl,
+      portalUrl
+    );
 
     const emailTasks: Promise<unknown>[] = [
       resend.emails.send({
