@@ -78,7 +78,7 @@ function buildBrandedFooter(): string {
             &ldquo;You will not remain where you started.&rdquo;
           </p>
           <p style="margin:0 0 8px;color:#D6D2C7;">
-            <strong style="color:#F4F1E8;">Refund Policy:</strong> Full refund within 7 days of payment if no live sessions or recordings have been accessed.
+            <strong style="color:#F4F1E8;">Refund Policy:</strong> Monthly members unable to access sessions receive a full refund. Annual members who choose not to continue receive a pro-rata balance refund (minus accessed months at ₦7,500/mo) within 5–7 business days.
           </p>
           <p style="margin:0;color:#A5A095;font-size:11px;">
             The Upgrade Academy &bull; <a href="https://theupgradeacademy.com" style="color:#FFBE98;text-decoration:none;">theupgradeacademy.com</a>
@@ -345,4 +345,94 @@ export function buildApplicantWelcomeEmail(
   return data.planId === "monthly"
     ? buildMonthlyApplicantEmail(data, portalUrl)
     : buildYearlyApplicantEmail(data, whatsappCommunityUrl, portalUrl);
+}
+
+export interface ScholarshipAwardData {
+  fullName: string;
+  email: string;
+  tier: PlanId;
+  accessToken: string;
+}
+
+/**
+ * Branded Email #3: Scholarship Award Notification
+ * Informs awarded students of their scholarship, personal access token, and exact next steps.
+ */
+export function buildScholarshipAwardEmail(
+  data: ScholarshipAwardData,
+  portalUrl: string,
+  whatsappCommunityUrl?: string
+): {
+  subject: string;
+  html: string;
+} {
+  const isAnnual = data.tier === "full-year";
+  const tierLabel = isAnnual
+    ? "Annual Mentorship Scholarship (12 Months)"
+    : "Monthly Mentorship Scholarship";
+
+  return {
+    subject: `Congratulations! You Have Been Awarded a Scholarship to The Ordered Life`,
+    html: `
+<!DOCTYPE html>
+<html>
+  <body style="margin:0;padding:24px;background-color:#F4F1E8;font-family:Arial,Helvetica,sans-serif;color:#191919;">
+    <table width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#FFFFFF;border-radius:16px;overflow:hidden;border:1px solid #E5E0D5;">
+      ${buildBrandedHeader("Scholarship Award Pass", "Congratulations, You Have Been Awarded a Scholarship")}
+      <tr>
+        <td style="padding:28px;">
+          <p style="margin:0 0 14px;font-size:15px;line-height:1.6;">
+            Dear <strong>${escapeHtml(data.fullName)}</strong>,
+          </p>
+          <p style="margin:0 0 18px;font-size:14.5px;line-height:1.65;color:#333;">
+            We are delighted to inform you that Dr. Joshua Agunbiade and The Upgrade Academy Admissions Team have awarded you a <strong>${escapeHtml(tierLabel)}</strong> for <strong>The Ordered Life</strong>. You have full member access to the live Zoom teachings, podcast sessions, and our Private Recorded Media Vault.
+          </p>
+
+          <!-- Compact Scholarship Token Strip -->
+          <table width="100%" cellpadding="0" cellspacing="0" style="background:#FAF8F3;border:1px solid #E5E0D5;border-left:4px solid #F44336;border-radius:12px;margin-bottom:18px;">
+            <tr>
+              <td style="padding:14px 16px;">
+                <p style="margin:0;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#F44336;">
+                  Your Personal Scholarship Vault Token
+                </p>
+                <p style="margin:4px 0 0;font-family:monospace;font-size:17px;font-weight:800;letter-spacing:1.5px;color:#191919;">
+                  ${escapeHtml(data.accessToken)}
+                </p>
+              </td>
+              <td align="right" valign="middle" style="padding:14px 16px;">
+                <a href="${escapeHtml(portalUrl)}" style="display:inline-block;background:#F44336;color:#F4F1E8;text-decoration:none;font-weight:700;font-size:12px;padding:10px 16px;border-radius:8px;white-space:nowrap;">
+                  Open Vault →
+                </a>
+              </td>
+            </tr>
+          </table>
+
+          <!-- Next Steps to Follow -->
+          <div style="background:#F4F1E8;border-radius:12px;padding:16px 18px;margin-bottom:18px;font-size:13.5px;line-height:1.65;">
+            <p style="margin:0 0 8px;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#F44336;">
+              Your Next Steps
+            </p>
+            <p style="margin:0 0 6px;"><strong>1. Activate Your Media Vault:</strong> Visit <a href="${escapeHtml(portalUrl)}" style="color:#F44336;font-weight:700;">${escapeHtml(portalUrl)}</a> and sign in using your registered email (<strong>${escapeHtml(data.email)}</strong>) and the personal token above.</p>
+            <p style="margin:0 0 6px;"><strong>2. Attend Live Sessions:</strong> Watch your inbox for your monthly Zoom link and schedule reminders ahead of each teaching.</p>
+            <p style="margin:0;"><strong>3. Honor the Exclusivity Standard:</strong> Your token is permanently bound to your email and one active device. Sharing your token or attempting to record/redistribute sessions will automatically revoke your scholarship.</p>
+          </div>
+
+          ${
+            isAnnual && whatsappCommunityUrl
+              ? `<div style="background:#FFF4EC;border:1px solid #FFBE98;border-radius:12px;padding:16px 18px;">
+                  <p style="margin:0 0 6px;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#191919;">Annual Scholar Benefit</p>
+                  <p style="margin:0 0 12px;font-size:13px;color:#333;">Join the exclusive Annual Members WhatsApp Accountability Community below:</p>
+                  <a href="${escapeHtml(whatsappCommunityUrl)}" style="display:inline-block;background:#191919;color:#F4F1E8;text-decoration:none;font-weight:700;font-size:12.5px;padding:10px 18px;border-radius:8px;">
+                    Join Annual WhatsApp Community →
+                  </a>
+                </div>`
+              : ""
+          }
+        </td>
+      </tr>
+      ${buildBrandedFooter()}
+    </table>
+  </body>
+</html>`,
+  };
 }
