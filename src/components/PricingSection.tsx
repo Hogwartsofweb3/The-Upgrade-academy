@@ -1,7 +1,19 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Check, ShieldCheck, Sparkles, Users } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  Check,
+  CreditCard,
+  GraduationCap,
+  Minus,
+  RotateCcw,
+  ShieldCheck,
+  Sparkles,
+  Users,
+} from "lucide-react";
 import {
   PRICING_PLANS,
   type PlanId,
@@ -13,6 +25,39 @@ interface PricingSectionProps {
   selectedPlan: PlanId;
   onSelectPlan: (planId: PlanId) => void;
 }
+
+const COMPARISON_ROWS = [
+  {
+    feature: "Live Monthly Zoom Q&A + Deep-Dive Podcast",
+    monthly: "Paid month only",
+    annual: "All 12 months",
+  },
+  {
+    feature: "Private Token Access to Recorded Media Vault",
+    monthly: "Paid month only",
+    annual: "Full 12-month archive",
+  },
+  {
+    feature: "Priority Access to Prior Recordings (Mid-Year Join)",
+    monthly: false,
+    annual: true,
+  },
+  {
+    feature: "Exclusive WhatsApp Accountability Community",
+    monthly: false,
+    annual: true,
+  },
+  {
+    feature: "Digital Certificate of Completion (12/12 Attendance)",
+    monthly: false,
+    annual: true,
+  },
+  {
+    feature: "Annual Cost Savings (11.11% Off Monthly Rate)",
+    monthly: "₦90,000 / year",
+    annual: "₦80,000 (Save ₦10,000)",
+  },
+] as const;
 
 export function PricingSection({
   selectedPlan,
@@ -62,7 +107,7 @@ export function PricingSection({
             cards accepted).
           </p>
 
-          {/* Open Capacity Banner — First Come, First Served */}
+          {/* Open Capacity Banner */}
           <div className="mx-auto mt-7 inline-flex w-full max-w-2xl flex-col gap-3 rounded-2xl border border-peach bg-charcoal px-5 py-4 text-left text-warm-white shadow-lg sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-vermilion text-warm-white">
@@ -85,7 +130,7 @@ export function PricingSection({
         </motion.div>
 
         {/* Elevated 2-Card Centered Pricing Comparison (Monthly vs Annual) */}
-        <div className="mx-auto mt-14 grid max-w-4xl grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:gap-8">
+        <div className="mx-auto mt-12 grid max-w-4xl grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:gap-8">
           {PRICING_PLANS.map((plan, idx) => {
             const isSelected = selectedPlan === plan.id;
             const isFlagship = plan.highlighted;
@@ -107,7 +152,6 @@ export function PricingSection({
                     : "bg-white text-charcoal border border-charcoal/14 shadow-[0_12px_34px_rgba(25,25,25,0.06)] hover:border-charcoal/35 hover:shadow-[0_18px_42px_rgba(25,25,25,0.1)]"
                 }`}
               >
-                {/* Top Vermilion accent stripe on Annual flagship */}
                 {isFlagship ? (
                   <>
                     <div className="h-1.5 w-full bg-vermilion" />
@@ -121,7 +165,6 @@ export function PricingSection({
                 )}
 
                 <div className="relative flex flex-1 flex-col p-6 sm:p-8 lg:p-9">
-                  {/* Top Badge */}
                   <div className="flex items-center justify-between gap-2">
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em] ${
@@ -145,7 +188,6 @@ export function PricingSection({
                     )}
                   </div>
 
-                  {/* Plan Title & Price with Bracketed Strikethrough Anchor */}
                   <h3
                     className={`mt-5 text-2xl font-extrabold ${
                       isFlagship ? "text-warm-white" : "text-charcoal"
@@ -203,14 +245,12 @@ export function PricingSection({
                     {plan.description}
                   </p>
 
-                  {/* Divider */}
                   <div
                     className={`my-6 h-px w-full ${
                       isFlagship ? "bg-warm-white/12" : "bg-charcoal/10"
                     }`}
                   />
 
-                  {/* Features List */}
                   <ul className="space-y-3">
                     {plan.features.map((feat) => (
                       <li key={feat} className="flex items-start gap-2.5 text-sm">
@@ -235,7 +275,6 @@ export function PricingSection({
                   </ul>
                 </div>
 
-                {/* Card Footer CTA */}
                 <div className="relative px-6 pb-6 sm:px-8 sm:pb-8 lg:px-9 lg:pb-9">
                   <button
                     type="button"
@@ -263,16 +302,133 @@ export function PricingSection({
           })}
         </div>
 
-        {/* Payment Security & Guarantee Strip */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-semibold text-charcoal/65">
-          <span className="inline-flex items-center gap-1.5">
-            <ShieldCheck className="h-4 w-4 text-vermilion" />
+        {/* Clear Side-by-Side Value Comparison Table (Why Annual Wins) */}
+        <motion.div
+          variants={fadeUpVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_ONCE}
+          className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl border border-charcoal/12 bg-white shadow-xs"
+        >
+          <div className="flex items-center justify-between border-b border-charcoal/10 bg-warm-white px-5 py-3.5 sm:px-6">
+            <div className="flex items-center gap-2">
+              <Award className="h-4 w-4 text-vermilion" />
+              <h3 className="text-xs font-extrabold uppercase tracking-[0.14em] text-charcoal">
+                Plan Benefit Comparison
+              </h3>
+            </div>
+            <span className="text-[11px] font-bold text-vermilion">
+              Annual Saves 11.11%
+            </span>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[520px] text-left text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b border-charcoal/10 bg-warm-white-pure text-[11px] font-extrabold uppercase tracking-wider text-charcoal/65">
+                  <th className="px-5 py-3">What You Gain</th>
+                  <th className="px-4 py-3 text-center">Monthly (₦7,500)</th>
+                  <th className="bg-charcoal px-4 py-3 text-center text-peach">
+                    Annual (₦80,000)
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-charcoal/8">
+                {COMPARISON_ROWS.map((row) => (
+                  <tr key={row.feature}>
+                    <td className="px-5 py-3 font-semibold text-charcoal/85">
+                      {row.feature}
+                    </td>
+                    <td className="px-4 py-3 text-center text-charcoal/65">
+                      {typeof row.monthly === "boolean" ? (
+                        row.monthly ? (
+                          <Check className="mx-auto h-4 w-4 text-vermilion" />
+                        ) : (
+                          <Minus className="mx-auto h-4 w-4 text-charcoal/30" />
+                        )
+                      ) : (
+                        <span>{row.monthly}</span>
+                      )}
+                    </td>
+                    <td className="bg-charcoal/[0.04] px-4 py-3 text-center font-bold text-charcoal">
+                      {typeof row.annual === "boolean" ? (
+                        <Check className="mx-auto h-4 w-4 stroke-[3] text-vermilion" />
+                      ) : (
+                        <span className="text-vermilion">{row.annual}</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </motion.div>
+
+        {/* Visible Pro-Rata & Access Refund Policy Card (Not Hidden in FAQs) */}
+        <motion.div
+          variants={fadeUpVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_ONCE}
+          className="mx-auto mt-8 max-w-4xl rounded-2xl border border-peach bg-peach/20 p-5 sm:p-6"
+        >
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-charcoal text-peach">
+              <RotateCcw className="h-5 w-5" />
+            </div>
+            <div className="space-y-1.5 text-sm">
+              <h3 className="text-sm font-extrabold uppercase tracking-[0.12em] text-charcoal">
+                Transparent Pro-Rata &amp; Access Refund Policy
+              </h3>
+              <p className="text-xs leading-relaxed text-charcoal/80 sm:text-sm">
+                <strong>Monthly Plan:</strong> Full refund if you are unable to
+                access your paid live session or recorded vault materials.{" "}
+                <strong>Annual Plan:</strong> If you decide after any number of
+                months (for example, after 2 or 3 months) that you no longer wish
+                to continue, we deduct only the months you accessed (at
+                ₦7,500/month) and refund your remaining unused balance.
+              </p>
+              <p className="text-xs text-charcoal/70">
+                <strong>How to apply &amp; timeline:</strong> Email{" "}
+                <a
+                  href="mailto:thevineglobal1@gmail.com"
+                  className="font-bold text-vermilion underline underline-offset-2"
+                >
+                  thevineglobal1@gmail.com
+                </a>{" "}
+                with your full name and Squad reference. Approved refunds are
+                processed within <strong>5–7 business days</strong>.
+              </p>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Clean Pill Security Badges (Fixes Mobile Dangling Bullet Alignment) */}
+        <div className="mx-auto mt-7 flex max-w-3xl flex-wrap items-center justify-center gap-2.5">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-charcoal/12 bg-white px-3.5 py-1.5 text-xs font-semibold text-charcoal/80">
+            <ShieldCheck className="h-3.5 w-3.5 text-vermilion shrink-0" />
             Secured by Squad (GTCO)
           </span>
-          <span>•</span>
-          <span>Card, Bank Transfer, USSD &amp; International Cards</span>
-          <span>•</span>
-          <span>7-Day Conditional Refund Policy</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-charcoal/12 bg-white px-3.5 py-1.5 text-xs font-semibold text-charcoal/80">
+            <CreditCard className="h-3.5 w-3.5 text-vermilion shrink-0" />
+            Card, Bank Transfer, USSD &amp; International Cards
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-charcoal/12 bg-white px-3.5 py-1.5 text-xs font-semibold text-charcoal/80">
+            <RotateCcw className="h-3.5 w-3.5 text-vermilion shrink-0" />
+            5–7 Business Day Pro-Rata Refunds
+          </span>
+        </div>
+
+        {/* Dedicated Scholarship Subpage Link */}
+        <div className="mt-6 text-center">
+          <Link
+            href="/scholarship"
+            className="inline-flex items-center gap-2 text-xs font-extrabold text-charcoal/80 underline decoration-vermilion/60 underline-offset-4 transition-colors hover:text-vermilion sm:text-sm"
+          >
+            <GraduationCap className="h-4 w-4 text-vermilion" />
+            <span>
+              Unable to afford tuition right now? Apply for a Scholarship →
+            </span>
+          </Link>
         </div>
       </div>
     </section>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { MotionConfig } from "framer-motion";
 import { AboutCoachSection } from "@/components/AboutCoachSection";
 import { ApplicationSection } from "@/components/ApplicationSection";
+import { CoreValuesMarquee } from "@/components/CoreValuesMarquee";
 import { CurriculumCarousel } from "@/components/CurriculumCarousel";
 import { FaqSection } from "@/components/FaqSection";
 import { FooterSection } from "@/components/FooterSection";
@@ -26,6 +27,7 @@ export function OrderedLifePage() {
         <Navbar />
         <main>
           <HeroSection />
+          <CoreValuesMarquee />
           <VisionPillarsSection />
           <TargetAudienceSection />
           <CurriculumCarousel />

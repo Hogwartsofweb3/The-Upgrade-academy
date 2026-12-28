@@ -2,34 +2,14 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { TuaPatternBand } from "@/components/BrandMark";
 import { EDITORIAL_EASE, VIEWPORT_ONCE, fadeUpVariants } from "@/lib/motion";
 
-const CORE_VALUES = [
-  {
-    name: "Growth",
-    line: "Improvement is a lifelong responsibility.",
-  },
-  {
-    name: "Excellence",
-    line: "We pursue quality in everything we do.",
-  },
-  {
-    name: "Integrity",
-    line: "We uphold character, honesty, and responsibility.",
-  },
-  {
-    name: "Purpose",
-    line: "We champion intentional, meaningful living.",
-  },
-  {
-    name: "Discipline",
-    line: "Transformation requires consistent action.",
-  },
-  {
-    name: "Impact",
-    line: "We measure growth by the difference it makes.",
-  },
+const CREDENTIALS = [
+  "Lead Pastor, The Publishers House (Jos & Abuja)",
+  "Medical Doctor & Seasoned Leadership Mentor",
+  "Founder & Lead Coach, The Upgrade Academy",
 ] as const;
 
 export function AboutCoachSection() {
@@ -39,7 +19,7 @@ export function AboutCoachSection() {
       className="relative scroll-mt-[72px] overflow-hidden bg-charcoal bg-editorial-grid-dark py-12 text-warm-white sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left Portrait Frame */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -57,15 +37,13 @@ export function AboutCoachSection() {
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover object-[66%_16%] scale-[1.14] origin-top"
                 />
-                {/* Authentic vertical TUA edge accent */}
                 <TuaPatternBand
                   orientation="vertical"
                   className="absolute inset-y-0 left-0 z-10 w-5 sm:w-7"
                 />
-                {/* Bottom nameplate flush to card edge with solid base scrim */}
                 <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-charcoal from-35% via-charcoal/90 via-70% to-transparent pl-9 pr-5 pt-24 pb-6 sm:pl-12 sm:pr-6">
                   <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-peach">
-                    Jos, Nigeria &amp; Global
+                    Jos &amp; Abuja, Nigeria • Global Online
                   </p>
                   <p className="mt-1 text-lg font-extrabold text-warm-white">
                     Dr. Joshua Agunbiade
@@ -75,7 +53,7 @@ export function AboutCoachSection() {
             </div>
           </motion.div>
 
-          {/* Right Narrative + Six Core Values */}
+          {/* Right Narrative (Core Values now glide cleanly in the Marquee bar!) */}
           <motion.div
             variants={fadeUpVariants}
             initial="hidden"
@@ -92,7 +70,7 @@ export function AboutCoachSection() {
               Dr. Joshua Agunbiade
             </h2>
             <p className="mt-1 text-sm font-semibold text-peach/90 sm:text-base">
-              Founder &amp; Lead Coach • The Upgrade Academy
+              Medical Doctor • Lead Pastor, The Publishers House (Jos &amp; Abuja)
             </p>
 
             <div className="mt-6 space-y-4 text-sm leading-relaxed text-warm-white/80 sm:text-base">
@@ -104,35 +82,37 @@ export function AboutCoachSection() {
                 sustain long-term growth.
               </p>
               <p>
-                Through <strong className="text-warm-white">The Ordered Life</strong>,
-                Dr. Joshua Agunbiade translates that conviction into a
-                disciplined 12-month mentorship ecosystem, grounded in faith and
-                timeless principles, yet welcoming growth-minded leaders from
-                every background who are ready to move from potential to
-                measurable personal transformation.
+                As a medical doctor and the Lead Pastor of{" "}
+                <strong className="text-warm-white">The Publishers House</strong>{" "}
+                in Jos and Abuja, Dr. Joshua Agunbiade translates that
+                conviction through{" "}
+                <strong className="text-warm-white">The Ordered Life</strong>{" "}
+                into a disciplined 12-month mentorship ecosystem, grounded in
+                faith and timeless principles while welcoming growth-minded
+                leaders from every background.
               </p>
             </div>
 
-            {/* Six Core Values Grid */}
-            <div className="mt-9">
-              <h3 className="text-xs font-extrabold uppercase tracking-[0.18em] text-peach">
-                Our Six Core Values
-              </h3>
-              <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
-                {CORE_VALUES.map((val) => (
-                  <div
-                    key={val.name}
-                    className="rounded-xl border border-warm-white/10 bg-warm-white/[0.04] p-4 transition-colors hover:border-vermilion/50"
-                  >
-                    <p className="text-sm font-extrabold text-peach">
-                      {val.name}
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-warm-white/70">
-                      {val.line}
-                    </p>
-                  </div>
-                ))}
-              </div>
+            <ul className="mt-6 space-y-2.5">
+              {CREDENTIALS.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-center gap-2.5 text-sm font-semibold text-warm-white/90"
+                >
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-vermilion" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-8">
+              <a
+                href="#apply"
+                className="group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-vermilion px-6 text-sm font-extrabold text-warm-white transition-all hover:bg-vermilion-dark active:scale-[0.98]"
+              >
+                <span>Enroll Under Dr. Joshua</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </a>
             </div>
           </motion.div>
         </div>

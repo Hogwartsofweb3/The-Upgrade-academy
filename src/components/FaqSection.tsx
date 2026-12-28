@@ -12,7 +12,7 @@ const FAQS = [
   },
   {
     q: "What is the refund policy?",
-    a: "We offer a full refund within 7 days of payment if and only if no live sessions or recorded library materials have been accessed.",
+    a: "Monthly Plan members receive a full refund if they are unable to access the live class or recorded materials. Annual Plan members who decide after any number of months (for example, after 2 or 3 months) that they do not wish to continue are refunded the remaining unused balance (after deducting accessed months at ₦7,500/month). To apply, email thevineglobal1@gmail.com with your full name and Squad reference; approved refunds are processed within 5–7 business days.",
   },
   {
     q: "Are there prerequisites?",
@@ -40,7 +40,7 @@ const FAQS = [
   },
   {
     q: "Can I upgrade from the Monthly Plan to Full-Year Access later?",
-    a: "Yes. Simply reach out via our official WhatsApp support line to pay the balance and unlock full annual access with the complete recorded library.",
+    a: "Yes. Message our support team anytime to pay the balance and switch to the Annual Plan.",
   },
 ] as const;
 

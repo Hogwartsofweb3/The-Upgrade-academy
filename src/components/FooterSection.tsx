@@ -57,28 +57,29 @@ const LEGAL_DOCS: Record<
     updated: "Effective 2026–2027",
     sections: [
       {
-        heading: "7-Day Conditional Guarantee",
-        body: "Participants are eligible for a full refund within 7 calendar days of payment if and only if no live sessions have been attended and no recorded library materials have been accessed.",
+        heading: "1. Monthly Plan Access Refund",
+        body: "If you pay for a Monthly Plan class and are unable to access the live session or recorded vault materials due to a platform or access issue, you are eligible for a full refund.",
       },
       {
-        heading: "How to Request a Refund",
-        body: "Email thevineglobal1@gmail.com or message our official WhatsApp support line within 7 days of your Squad receipt, quoting your full name and Squad transaction reference.",
+        heading: "2. Annual Plan Pro-Rata Continuation Refund",
+        body: "If you pay for the Annual Plan (₦80,000) and decide after any number of months (for example, after 2 or 3 months) that you do not wish to continue, we deduct only the months already accessed (calculated at the ₦7,500/month rate) and refund your remaining unused balance.",
       },
       {
-        heading: "Plan Upgrades",
-        body: "Participants on the Monthly Plan may upgrade to the Annual Plan at any time by settling the balance through our support team.",
+        heading: "3. How to Apply & Processing Timeline",
+        body: "Email thevineglobal1@gmail.com with your full name, registered email address, and Squad transaction reference. Once verified, your Media Vault access is closed and your refund is processed within 5–7 business days back to your original payment method.",
       },
     ],
   },
 };
 
 const QUICK_LINKS = [
-  { label: "Curriculum", href: "#curriculum" },
-  { label: "How It Works", href: "#how-it-works" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "About Dr. Joshua", href: "#about" },
-  { label: "FAQs", href: "#faqs" },
-  { label: "Apply Now", href: "#apply" },
+  { label: "Curriculum", href: "/#curriculum" },
+  { label: "How It Works", href: "/#how-it-works" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "Scholarship", href: "/scholarship" },
+  { label: "Member Vault Login", href: "/portal" },
+  { label: "FAQs", href: "/#faqs" },
+  { label: "Apply Now", href: "/#apply" },
 ] as const;
 
 function YouTubeIcon({ className = "h-4 w-4" }: { className?: string }) {
