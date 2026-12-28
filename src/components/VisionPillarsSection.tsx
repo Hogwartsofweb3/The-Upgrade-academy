@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Compass, Flame, Layers, Sparkles } from "lucide-react";
+import { ArrowRight, Compass, Flame, Layers, ShieldCheck, Sparkles } from "lucide-react";
 import { EDITORIAL_EASE, VIEWPORT_ONCE, fadeUpVariants } from "@/lib/motion";
 
 const COMMITMENTS = [
@@ -9,19 +9,19 @@ const COMMITMENTS = [
     index: "01",
     title: "EQUIP",
     description:
-      "Provide practical knowledge, mental frameworks, and relevant skills that translate directly into daily execution.",
+      "Interactive blueprints, time-audit worksheets, and practical frameworks delivered in every monthly teaching and podcast so you know exactly what to execute.",
     surface: "bg-vermilion",
     tabFill: "#F44336",
     titleColor: "text-warm-white",
-    bodyColor: "text-warm-white/90",
-    numColor: "text-warm-white/60",
+    bodyColor: "text-warm-white/92",
+    numColor: "text-warm-white/65",
     icon: Layers,
   },
   {
     index: "02",
     title: "DEVELOP",
     description:
-      "Build enduring character, leadership capacity, and quiet confidence anchored in timeless principles.",
+      "Reliable monthly accountability prompts and honest review checkpoints that turn inspiration into consistent habits, disciplined character, and leadership capacity.",
     surface: "bg-peach",
     tabFill: "#FFBE98",
     titleColor: "text-charcoal",
@@ -33,7 +33,7 @@ const COMMITMENTS = [
     index: "03",
     title: "EMPOWER",
     description:
-      "Enable individuals to move beyond potential and create measurable, meaningful impact in their spheres.",
+      "A high-trust mentorship environment and community where tested wisdom translates directly into measurable career, business, ministry, and relational impact.",
     surface: "bg-warm-white",
     tabFill: "#F4F1E8",
     titleColor: "text-vermilion",
@@ -46,10 +46,10 @@ const COMMITMENTS = [
 export function VisionPillarsSection() {
   return (
     <section className="relative">
-      {/* Editorial Promise + Vision & Mission Split */}
+      {/* Credibility Anchor + Editorial Promise + Vision & Mission Split */}
       <div className="bg-warm-white py-12 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Baskerville Pull-Quote */}
+          {/* Embedded Lead Coach Credibility & Promise Header */}
           <motion.div
             variants={fadeUpVariants}
             initial="hidden"
@@ -57,25 +57,43 @@ export function VisionPillarsSection() {
             viewport={VIEWPORT_ONCE}
             className="mx-auto max-w-4xl text-center"
           >
-            <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-vermilion">
+            <div className="mx-auto mb-5 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-charcoal/12 bg-warm-white-pure px-4 py-1.5 text-xs font-bold text-charcoal shadow-2xs">
+              <ShieldCheck className="h-4 w-4 text-vermilion shrink-0" />
+              <span>
+                Led by Dr. Joshua Agunbiade • Medical Doctor &amp; Lead Pastor,
+                The Publishers House (Jos &amp; Abuja)
+              </span>
+            </div>
+
+            <span className="mt-2 inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-vermilion">
               <span className="h-[2px] w-6 bg-vermilion" />
               The Academy Promise
               <span className="h-[2px] w-6 bg-vermilion" />
             </span>
 
-            <blockquote className="mt-5 font-editorial italic text-[clamp(1.85rem,4.5vw,3.5rem)] leading-[1.2] tracking-[-0.015em] text-charcoal">
+            <blockquote className="mt-4 font-editorial italic text-[clamp(1.85rem,4.5vw,3.35rem)] leading-[1.2] tracking-[-0.015em] text-charcoal">
               &ldquo;You will not remain where you started.&rdquo;
             </blockquote>
 
-            <p className="mx-auto mt-4 max-w-2xl text-sm text-charcoal/65 sm:text-base">
+            <p className="mx-auto mt-4 max-w-2xl text-sm text-charcoal/70 sm:text-base">
               A commitment to structured, transformative coaching experiences that
               challenge limitations, expand perspective, and deliver practical
               tools for lifelong advancement.
             </p>
+
+            <div className="mt-6">
+              <a
+                href="#apply"
+                className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-charcoal px-6 text-sm font-bold text-warm-white transition-all hover:bg-vermilion active:scale-[0.98]"
+              >
+                <span>Step Into Your Next Level</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </a>
+            </div>
           </motion.div>
 
           {/* Vision & Mission Editorial Split */}
-          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-16 lg:gap-8">
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-14 lg:gap-8">
             <motion.article
               variants={fadeUpVariants}
               initial="hidden"
@@ -147,12 +165,12 @@ export function VisionPillarsSection() {
             </h2>
             <p className="mt-3 text-sm text-warm-white/70 sm:text-base">
               Every live session, podcast, and accountability prompt is built
-              around three non-negotiable pillars.
+              around three concrete, action-driven pillars.
             </p>
           </motion.div>
 
           {/* 3 Signature U-Bottomed Stepped-Tab Cards */}
-          <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3 lg:gap-10">
+          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3 lg:gap-10">
             {COMMITMENTS.map((pillar, idx) => {
               const Icon = pillar.icon;
               return (
@@ -169,7 +187,6 @@ export function VisionPillarsSection() {
                   whileHover={{ y: -6 }}
                   className="group relative flex flex-col"
                 >
-                  {/* Signature Stepped Top-Right Folder Tab (Brand Guide p. 8) */}
                   <div className="flex justify-end pr-0">
                     <svg
                       viewBox="0 0 110 22"
@@ -184,7 +201,6 @@ export function VisionPillarsSection() {
                     </svg>
                   </div>
 
-                  {/* U-Bottomed Body Card */}
                   <div
                     className={`flex flex-1 flex-col items-center justify-between rounded-tl-md rounded-b-[140px] px-7 pt-9 pb-14 text-center shadow-[0_20px_48px_rgba(0,0,0,0.35)] sm:px-8 sm:pt-10 sm:pb-16 ${pillar.surface}`}
                   >
@@ -203,7 +219,7 @@ export function VisionPillarsSection() {
                         {pillar.title}
                       </h3>
                       <p
-                        className={`mt-3 max-w-[260px] text-sm leading-relaxed sm:text-[0.95rem] ${pillar.bodyColor}`}
+                        className={`mt-3 max-w-[270px] text-sm leading-relaxed sm:text-[0.95rem] ${pillar.bodyColor}`}
                       >
                         {pillar.description}
                       </p>
@@ -212,6 +228,17 @@ export function VisionPillarsSection() {
                 </motion.div>
               );
             })}
+          </div>
+
+          {/* Section CTA */}
+          <div className="mt-12 text-center">
+            <a
+              href="#apply"
+              className="group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-vermilion px-7 text-sm font-extrabold text-warm-white shadow-[0_10px_28px_rgba(244,67,54,0.35)] transition-all hover:bg-vermilion-dark active:scale-[0.98]"
+            >
+              <span>Join the Next Cohort</span>
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </a>
           </div>
         </div>
       </div>

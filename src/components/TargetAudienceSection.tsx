@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import {
+  ArrowRight,
   Briefcase,
   CheckCircle2,
   Compass,
@@ -74,11 +75,11 @@ export function TargetAudienceSection() {
             <p className="mt-4 text-sm leading-relaxed text-charcoal/75 sm:text-base">
               Unlike platforms built around fleeting hype, The Ordered Life is
               engineered for people who want systems, honest feedback, and a
-              full calendar year of deliberate personal construction.
+              full calendar year of intentional progress.
             </p>
 
             {/* Inclusivity Callout Card */}
-            <div className="mt-8 rounded-2xl border border-peach bg-peach/30 p-6">
+            <div className="mt-6 rounded-2xl border border-peach bg-peach/30 p-6">
               <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-charcoal">
                 <CheckCircle2 className="h-4 w-4 text-vermilion shrink-0" />
                 <span>Open Academy Welcome • Ages 16–60</span>
@@ -90,6 +91,16 @@ export function TargetAudienceSection() {
                 <strong className="font-bold text-charcoal">16 to 60</strong>{" "}
                 across all backgrounds who share a hunger to become more.
               </p>
+            </div>
+
+            <div className="mt-6">
+              <a
+                href="#apply"
+                className="group inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-vermilion px-6 text-sm font-extrabold text-warm-white shadow-[0_8px_22px_rgba(244,67,54,0.28)] transition-all hover:bg-vermilion-dark active:scale-[0.98]"
+              >
+                <span>This Sounds Like Me • Apply Now</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </a>
             </div>
           </motion.div>
 

@@ -80,6 +80,24 @@
   display: none;
 }
 
+/* Continuous left-to-right Core Values marquee */
+@keyframes tuaMarquee {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.tua-marquee-track {
+  animation: tuaMarquee 28s linear infinite;
+}
+
+.tua-marquee-track:hover {
+  animation-play-state: paused;
+}
+
 /* Respect user motion preferences (WCAG 2.1) */
 @media (prefers-reduced-motion: reduce) {
   html {

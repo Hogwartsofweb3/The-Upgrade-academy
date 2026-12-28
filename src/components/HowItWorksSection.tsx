@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import {
+  ArrowRight,
   CalendarCheck2,
   ClipboardList,
   CreditCard,
@@ -115,6 +116,16 @@ export function HowItWorksSection() {
                 </motion.div>
               );
             })}
+          </div>
+          {/* Section CTA */}
+          <div className="mt-10 text-center">
+            <a
+              href="#apply"
+              className="group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-charcoal px-7 text-sm font-extrabold text-warm-white transition-all hover:bg-vermilion active:scale-[0.98]"
+            >
+              <span>Start Step 01: Complete Your Application</span>
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </a>
           </div>
         </div>
       </div>

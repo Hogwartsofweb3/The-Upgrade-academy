@@ -2,7 +2,13 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, BookOpen, Calendar, Users, Video } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  CheckSquare,
+  Clock,
+  FileText,
+} from "lucide-react";
 import { TuaPatternBand } from "@/components/BrandMark";
 import {
   EDITORIAL_EASE,
@@ -10,21 +16,25 @@ import {
   heroStaggerContainer,
 } from "@/lib/motion";
 
-const TRUST_METRICS = [
+/**
+ * Tangible Value Stack extracted directly from The Ordered Life 12-month curriculum
+ * (January: Write the Vision, February: Currency of Time, April: Business of Order)
+ */
+const HERO_VALUE_STACK = [
   {
-    icon: Users,
-    value: "Open Cohort",
-    label: "First Come, First Served",
+    icon: FileText,
+    title: "12-Month Vision Charter",
+    detail: "Documented personal blueprint & quarterly milestones",
   },
   {
-    icon: Video,
-    value: "2× Monthly",
-    label: "Live Zoom + Podcast",
+    icon: Clock,
+    title: "Weekly Time-Audit System",
+    detail: "Practical operating rhythm to eliminate focus leaks",
   },
   {
-    icon: Calendar,
-    value: "24–48 hrs",
-    label: "Recorded Library Access",
+    icon: CheckSquare,
+    title: "Order & Stewardship Toolkit",
+    detail: "Repeatable checklists, accountability prompts & replays",
   },
 ] as const;
 
@@ -77,16 +87,21 @@ export function HeroSection() {
               />
             </motion.h1>
 
-            {/* Editorial Tagline */}
+            {/* Upgraded Voice-of-Customer Tagline */}
             <motion.p
               variants={heroLineVariants}
-              className="mt-4 max-w-xl text-sm leading-relaxed text-charcoal/75 sm:mt-6 sm:text-lg lg:text-[1.2rem]"
+              className="mt-4 max-w-xl text-sm leading-relaxed text-charcoal/75 sm:mt-6 sm:text-lg lg:text-[1.15rem]"
             >
-              A 12-month mentorship journey that upgrades your{" "}
-              <strong className="font-bold text-charcoal">vision</strong>,{" "}
-              <strong className="font-bold text-charcoal">relationships</strong>,
-              and <strong className="font-bold text-charcoal">results</strong>,
-              built on structure, accountability, and timeless wisdom.
+              A 12-month mentorship journey that brings you into the{" "}
+              <strong className="font-bold text-charcoal">
+                upgraded life you envision
+              </strong>{" "}
+              with{" "}
+              <strong className="font-bold text-charcoal">
+                relationships and results
+              </strong>{" "}
+              built on tested structure, reliable accountability, and timeless
+              wisdom.
             </motion.p>
 
             {/* Primary & Secondary CTAs (Immediate opacity for instant Time-to-Interactive) */}
@@ -108,28 +123,33 @@ export function HeroSection() {
               </a>
             </div>
 
-            {/* Architectural Trust Strip */}
+            {/* Tangible Curriculum Value Stack */}
             <motion.div
               variants={heroLineVariants}
-              className="mt-6 grid w-full max-w-xl grid-cols-3 gap-2.5 border-t border-charcoal/12 pt-5 sm:mt-9 sm:gap-6 sm:pt-6"
+              className="mt-6 grid w-full max-w-2xl grid-cols-1 gap-2.5 border-t border-charcoal/12 pt-5 sm:mt-8 sm:grid-cols-3 sm:gap-4 sm:pt-6"
             >
-              {TRUST_METRICS.map(({ icon: Icon, value, label }) => (
-                <div key={label} className="flex flex-col">
-                  <div className="flex items-center gap-1.5 text-vermilion">
-                    <Icon className="h-3.5 w-3.5 shrink-0" />
-                    <span className="text-sm font-extrabold tracking-tight text-charcoal sm:text-base">
-                      {value}
-                    </span>
+              {HERO_VALUE_STACK.map(({ icon: Icon, title, detail }) => (
+                <div
+                  key={title}
+                  className="flex items-start gap-2.5 rounded-xl border border-charcoal/8 bg-warm-white-pure/90 p-3 sm:flex-col sm:gap-1.5"
+                >
+                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-vermilion/10 text-vermilion">
+                    <Icon className="h-3.5 w-3.5" />
                   </div>
-                  <span className="mt-0.5 text-[11px] font-medium leading-snug text-charcoal/65 sm:text-xs">
-                    {label}
-                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-extrabold leading-snug text-charcoal sm:text-[13px]">
+                      {title}
+                    </p>
+                    <p className="mt-0.5 text-[11px] leading-snug text-charcoal/65">
+                      {detail}
+                    </p>
+                  </div>
                 </div>
               ))}
             </motion.div>
           </motion.div>
 
-          {/* Right Column — Editorial Portrait of Dr. Joshua Agunbiade */}
+          {/* Right Column: Editorial Portrait of Dr. Joshua Agunbiade + Credibility Note */}
           <motion.div
             initial={{ opacity: 0, scale: 1.03 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -137,10 +157,8 @@ export function HeroSection() {
             className="lg:col-span-5"
           >
             <div className="relative mx-auto w-full max-w-[460px] lg:max-w-none">
-              {/* Main Portrait Frame */}
               <div className="relative overflow-hidden rounded-2xl bg-charcoal shadow-[0_24px_60px_rgba(25,25,25,0.18)] ring-1 ring-charcoal/15">
                 <div className="flex">
-                  {/* Portrait Photo Container */}
                   <div className="relative aspect-[4/5] w-full flex-1 overflow-hidden bg-charcoal-soft">
                     <Image
                       src="/images/dr-joshua-hero.jpg"
@@ -151,7 +169,6 @@ export function HeroSection() {
                       className="object-cover object-[center_10%]"
                     />
 
-                    {/* Subtle top badge */}
                     <div className="absolute top-4 left-4 z-10 inline-flex items-center gap-2 rounded-full bg-charcoal/80 px-3 py-1.5 backdrop-blur-md border border-warm-white/15">
                       <span className="h-2 w-2 rounded-full bg-vermilion" />
                       <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-warm-white">
@@ -159,8 +176,7 @@ export function HeroSection() {
                       </span>
                     </div>
 
-                    {/* Editorial bottom gradient scrim & nameplate */}
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal via-charcoal/85 to-transparent px-5 pt-20 pb-5 sm:px-6 sm:pb-6">
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal via-charcoal/88 to-transparent px-5 pt-20 pb-5 sm:px-6 sm:pb-6">
                       <p className="font-editorial italic text-xs text-peach sm:text-sm">
                         &ldquo;You will not remain where you started.&rdquo;
                       </p>
@@ -169,12 +185,12 @@ export function HeroSection() {
                           <p className="text-base font-extrabold tracking-tight text-warm-white sm:text-lg">
                             Dr. Joshua Agunbiade
                           </p>
-                          <p className="text-xs font-medium text-warm-white/70">
-                            Founder &amp; Lead Coach • The Upgrade Academy
+                          <p className="text-xs font-medium text-warm-white/75">
+                            Lead Pastor, The Publishers House (Jos &amp; Abuja)
                           </p>
                         </div>
                         <span className="shrink-0 rounded-md bg-vermilion/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-warm-white">
-                          Est. Vision
+                          Founder
                         </span>
                       </div>
                     </div>
@@ -187,13 +203,28 @@ export function HeroSection() {
                   />
                 </div>
               </div>
+
+              {/* Centered Credibility Note Directly Beneath Portrait (Mobile & Desktop) */}
+              <div className="mt-4 rounded-xl border border-charcoal/12 bg-warm-white-pure px-4 py-3 text-center shadow-xs">
+                <p className="text-xs font-bold leading-relaxed text-charcoal/85 sm:text-[13px]">
+                  Mentored directly by{" "}
+                  <strong className="font-extrabold text-charcoal">
+                    Dr. Joshua Agunbiade
+                  </strong>{" "}
+                  (Medical Doctor &amp; Lead Pastor of{" "}
+                  <strong className="font-extrabold text-vermilion">
+                    The Publishers House
+                  </strong>
+                  , Jos &amp; Abuja).
+                </p>
+              </div>
             </div>
           </motion.div>
         </div>
       </div>
 
       {/* Subtle architectural bottom divider */}
-      <div className="mt-14 sm:mt-20">
+      <div className="mt-12 sm:mt-16">
         <TuaPatternBand orientation="horizontal" className="h-3 opacity-95" />
       </div>
     </section>
