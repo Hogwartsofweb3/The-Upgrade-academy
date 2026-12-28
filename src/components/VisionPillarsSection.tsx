@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Compass, Flame, Layers, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, Compass, Flame, Layers, Sparkles } from "lucide-react";
 import { EDITORIAL_EASE, VIEWPORT_ONCE, fadeUpVariants } from "@/lib/motion";
 
 const COMMITMENTS = [
@@ -49,7 +49,7 @@ export function VisionPillarsSection() {
       {/* Credibility Anchor + Editorial Promise + Vision & Mission Split */}
       <div className="bg-warm-white py-12 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Embedded Lead Coach Credibility & Promise Header */}
+          {/* Editorial Promise Header */}
           <motion.div
             variants={fadeUpVariants}
             initial="hidden"
@@ -57,15 +57,7 @@ export function VisionPillarsSection() {
             viewport={VIEWPORT_ONCE}
             className="mx-auto max-w-4xl text-center"
           >
-            <div className="mx-auto mb-5 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-charcoal/12 bg-warm-white-pure px-4 py-1.5 text-xs font-bold text-charcoal shadow-2xs">
-              <ShieldCheck className="h-4 w-4 text-vermilion shrink-0" />
-              <span>
-                Led by Dr. Joshua Agunbiade • Medical Doctor &amp; Lead Pastor,
-                The Publishers House (Jos &amp; Abuja)
-              </span>
-            </div>
-
-            <span className="mt-2 inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-vermilion">
+            <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-vermilion">
               <span className="h-[2px] w-6 bg-vermilion" />
               The Academy Promise
               <span className="h-[2px] w-6 bg-vermilion" />

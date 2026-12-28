@@ -1,34 +1,35 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { EDITORIAL_EASE, VIEWPORT_ONCE, fadeUpVariants } from "@/lib/motion";
 
-const FAQS = [
+export const FAQS = [
   {
     q: "Will I get access to recordings?",
-    a: "Yes. All live Zoom sessions are recorded and uploaded to the member library within 24–48 hours so you can revisit key lessons or catch up across timezones.",
+    a: "Yes. All live Zoom sessions are recorded and uploaded to our token-gated Private Media Vault within 24–48 hours so you can revisit key lessons or catch up across timezones.",
   },
   {
     q: "What is the refund policy?",
     a: "Monthly Plan members receive a full refund if they are unable to access the live class or recorded materials. Annual Plan members who decide after any number of months (for example, after 2 or 3 months) that they do not wish to continue are refunded the remaining unused balance (after deducting accessed months at ₦7,500/month). To apply, email thevineglobal1@gmail.com with your full name and Squad reference; approved refunds are processed within 5–7 business days.",
   },
   {
-    q: "Are there prerequisites?",
-    a: "An open heart, willingness to do the work, and commitment to the monthly rhythm. No formal academic background or prior leadership title is required.",
-  },
-  {
     q: "Is there a certificate?",
     a: "Yes. A digital Certificate of Completion is issued at the end of the 12-month journey to participants who attend all 12 monthly sessions.",
   },
   {
+    q: "Are there prerequisites?",
+    a: "An open heart, willingness to do the work, and commitment to the monthly rhythm. No formal academic background or prior leadership title is required.",
+  },
+  {
     q: "Can I join mid-year?",
-    a: "Yes. You can join at any point during the calendar year and receive access to previous months' recordings once you pay for them (Full-Year Access includes priority archive access).",
+    a: "Yes. You can join at any point during the calendar year and receive access to previous months' recordings once you pay for them (Annual Plan includes priority archive access).",
   },
   {
     q: "How do live sessions work?",
-    a: "Zoom links and calendar reminders are sent via email and WhatsApp ahead of time. Sessions are interactive with live teaching, Q&A, and practical assignments.",
+    a: "Zoom links and calendar reminders are sent via email ahead of time. Sessions are interactive with live teaching, Q&A, and practical assignments.",
   },
   {
     q: "How much time do I need to commit each month?",
@@ -44,8 +45,13 @@ const FAQS = [
   },
 ] as const;
 
-export function FaqSection() {
+interface FaqSectionProps {
+  previewOnly?: boolean;
+}
+
+export function FaqSection({ previewOnly = false }: FaqSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const items = previewOnly ? FAQS.slice(0, 3) : FAQS;
 
   return (
     <section
@@ -69,13 +75,14 @@ export function FaqSection() {
             Frequently Asked Questions
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm text-charcoal/70 sm:text-base">
-            Everything you need to know about the cadence, recordings, payments,
-            and expectations before securing your seat.
+            {previewOnly
+              ? "Quick answers to the top questions before securing your seat."
+              : "Everything you need to know about the cadence, recordings, certificates, payments, and expectations."}
           </p>
         </motion.div>
 
         <div className="mt-10 divide-y divide-charcoal/10 overflow-hidden rounded-2xl border border-charcoal/12 bg-warm-white-pure shadow-[0_10px_30px_rgba(25,25,25,0.04)]">
-          {FAQS.map((item, idx) => {
+          {items.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
               <div key={item.q}>
@@ -120,6 +127,18 @@ export function FaqSection() {
             );
           })}
         </div>
+
+        {previewOnly && (
+          <div className="mt-7 text-center">
+            <Link
+              href="/faqs"
+              className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-charcoal/20 bg-warm-white-pure px-5 text-sm font-extrabold text-charcoal transition-all hover:border-charcoal hover:bg-charcoal hover:text-warm-white"
+            >
+              <span>View All {FAQS.length} Frequently Asked Questions</span>
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

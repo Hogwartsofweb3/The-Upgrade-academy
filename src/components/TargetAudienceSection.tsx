@@ -93,10 +93,11 @@ export function TargetAudienceSection() {
               </p>
             </div>
 
-            <div className="mt-6">
+            {/* Desktop CTA (Mobile CTA sits below the 5th category) */}
+            <div className="mt-6 hidden lg:block">
               <a
                 href="#apply"
-                className="group inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-vermilion px-6 text-sm font-extrabold text-warm-white shadow-[0_8px_22px_rgba(244,67,54,0.28)] transition-all hover:bg-vermilion-dark active:scale-[0.98]"
+                className="group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-vermilion px-6 text-sm font-extrabold text-warm-white shadow-[0_8px_22px_rgba(244,67,54,0.28)] transition-all hover:bg-vermilion-dark active:scale-[0.98]"
               >
                 <span>This Sounds Like Me • Apply Now</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -141,6 +142,17 @@ export function TargetAudienceSection() {
                 </motion.div>
               );
             })}
+
+            {/* Mobile CTA positioned directly underneath the 5th category */}
+            <div className="mt-2 lg:hidden">
+              <a
+                href="#apply"
+                className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-vermilion px-6 text-sm font-extrabold text-warm-white shadow-[0_8px_22px_rgba(244,67,54,0.28)] transition-all hover:bg-vermilion-dark active:scale-[0.98]"
+              >
+                <span>This Sounds Like Me • Apply Now</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </a>
+            </div>
           </div>
         </div>
       </div>

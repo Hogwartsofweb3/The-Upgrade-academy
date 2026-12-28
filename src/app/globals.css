@@ -80,13 +80,13 @@
   display: none;
 }
 
-/* Continuous left-to-right Core Values marquee */
+/* Continuous smooth Core Values ticker */
 @keyframes tuaMarquee {
   0% {
-    transform: translateX(-50%);
+    transform: translateX(0%);
   }
   100% {
-    transform: translateX(0%);
+    transform: translateX(-50%);
   }
 }
 

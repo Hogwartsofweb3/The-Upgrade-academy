@@ -375,29 +375,53 @@ export function PricingSection({
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-charcoal text-peach">
               <RotateCcw className="h-5 w-5" />
             </div>
-            <div className="space-y-1.5 text-sm">
+            <div className="flex-1 space-y-3 text-sm">
               <h3 className="text-sm font-extrabold uppercase tracking-[0.12em] text-charcoal">
                 Transparent Pro-Rata &amp; Access Refund Policy
               </h3>
-              <p className="text-xs leading-relaxed text-charcoal/80 sm:text-sm">
-                <strong>Monthly Plan:</strong> Full refund if you are unable to
-                access your paid live session or recorded vault materials.{" "}
-                <strong>Annual Plan:</strong> If you decide after any number of
-                months (for example, after 2 or 3 months) that you no longer wish
-                to continue, we deduct only the months you accessed (at
-                ₦7,500/month) and refund your remaining unused balance.
-              </p>
-              <p className="text-xs text-charcoal/70">
-                <strong>How to apply &amp; timeline:</strong> Email{" "}
-                <a
-                  href="mailto:thevineglobal1@gmail.com"
-                  className="font-bold text-vermilion underline underline-offset-2"
-                >
-                  thevineglobal1@gmail.com
-                </a>{" "}
-                with your full name and Squad reference. Approved refunds are
-                processed within <strong>5–7 business days</strong>.
-              </p>
+              <ol className="space-y-2.5 text-xs leading-relaxed text-charcoal/85 sm:text-sm">
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-charcoal text-[10px] font-extrabold text-peach">
+                    1
+                  </span>
+                  <span>
+                    <strong className="text-charcoal">Monthly Plan:</strong>{" "}
+                    Full refund if you are unable to access your paid live
+                    session or recorded vault materials.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-charcoal text-[10px] font-extrabold text-peach">
+                    2
+                  </span>
+                  <span>
+                    <strong className="text-charcoal">Annual Plan:</strong> If
+                    you decide after any number of months (for example, after 2
+                    or 3 months) that you no longer wish to continue, we deduct
+                    only the months you accessed (at ₦7,500/month) and refund
+                    your remaining unused balance.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-charcoal text-[10px] font-extrabold text-peach">
+                    3
+                  </span>
+                  <span>
+                    <strong className="text-charcoal">
+                      How to Apply &amp; Timeline:
+                    </strong>{" "}
+                    Email{" "}
+                    <a
+                      href="mailto:thevineglobal1@gmail.com"
+                      className="font-bold text-vermilion underline underline-offset-2"
+                    >
+                      thevineglobal1@gmail.com
+                    </a>{" "}
+                    with your full name and Squad reference. Approved refunds
+                    are processed within <strong>5–7 business days</strong>.
+                  </span>
+                </li>
+              </ol>
             </div>
           </div>
         </motion.div>

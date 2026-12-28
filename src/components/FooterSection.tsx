@@ -73,12 +73,12 @@ const LEGAL_DOCS: Record<
 };
 
 const QUICK_LINKS = [
-  { label: "Curriculum", href: "/#curriculum" },
-  { label: "How It Works", href: "/#how-it-works" },
+  { label: "About The Academy", href: "/about" },
+  { label: "12-Month Syllabus", href: "/curriculum" },
   { label: "Pricing", href: "/#pricing" },
   { label: "Scholarship", href: "/scholarship" },
   { label: "Member Vault Login", href: "/portal" },
-  { label: "FAQs", href: "/#faqs" },
+  { label: "FAQs", href: "/faqs" },
   { label: "Apply Now", href: "/#apply" },
 ] as const;
 

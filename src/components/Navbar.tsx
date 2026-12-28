@@ -8,11 +8,11 @@ import { TuaHorizontalLogo, TuaPatternBand } from "@/components/BrandMark";
 import { EDITORIAL_EASE } from "@/lib/motion";
 
 const NAV_LINKS = [
-  { label: "Curriculum", href: "/#curriculum" },
-  { label: "How It Works", href: "/#how-it-works" },
+  { label: "About", href: "/about" },
+  { label: "Curriculum", href: "/curriculum" },
   { label: "Pricing", href: "/#pricing" },
   { label: "Scholarship", href: "/scholarship" },
-  { label: "FAQs", href: "/#faqs" },
+  { label: "FAQs", href: "/faqs" },
 ] as const;
 
 export function Navbar() {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
@@ -356,28 +357,37 @@ export function CurriculumCarousel() {
             })}
           </div>
 
-          {/* Interactive 01–12 Month Scrub Rail */}
-          <div className="mt-5 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
-            {monthStates.map(({ month, access }, idx) => {
-              const isCurrent = idx === activeIndex;
-              return (
-                <button
-                  key={month.code}
-                  type="button"
-                  onClick={() => scrollToCard(idx)}
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold transition-all ${
-                    isCurrent
-                      ? "bg-charcoal text-warm-white"
-                      : access.isUnlocked
-                      ? "bg-vermilion/10 text-vermilion hover:bg-vermilion/20"
-                      : "bg-charcoal/6 text-charcoal/55 hover:bg-charcoal/12"
-                  }`}
-                >
-                  <span>{month.shortName}</span>
-                  {!access.isUnlocked && <Lock className="h-2.5 w-2.5 opacity-70" />}
-                </button>
-              );
-            })}
+          {/* Interactive 01–12 Month Scrub Rail + Full Syllabus Link */}
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+              {monthStates.map(({ month, access }, idx) => {
+                const isCurrent = idx === activeIndex;
+                return (
+                  <button
+                    key={month.code}
+                    type="button"
+                    onClick={() => scrollToCard(idx)}
+                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold transition-all ${
+                      isCurrent
+                        ? "bg-charcoal text-warm-white"
+                        : access.isUnlocked
+                        ? "bg-vermilion/10 text-vermilion hover:bg-vermilion/20"
+                        : "bg-charcoal/6 text-charcoal/55 hover:bg-charcoal/12"
+                    }`}
+                  >
+                    <span>{month.shortName}</span>
+                    {!access.isUnlocked && <Lock className="h-2.5 w-2.5 opacity-70" />}
+                  </button>
+                );
+              })}
+            </div>
+            <Link
+              href="/curriculum"
+              className="inline-flex shrink-0 items-center gap-1.5 text-xs font-extrabold text-vermilion underline underline-offset-4 hover:text-charcoal"
+            >
+              <span>View Full 12-Month Syllabus</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
         </div>
       </div>

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { MotionConfig } from "framer-motion";
-import { AboutCoachSection } from "@/components/AboutCoachSection";
 import { ApplicationSection } from "@/components/ApplicationSection";
 import { CoreValuesMarquee } from "@/components/CoreValuesMarquee";
 import { CurriculumCarousel } from "@/components/CurriculumCarousel";
@@ -40,8 +39,7 @@ export function OrderedLifePage() {
             selectedPlan={selectedPlan}
             onSelectPlan={setSelectedPlan}
           />
-          <AboutCoachSection />
-          <FaqSection />
+          <FaqSection previewOnly />
         </main>
         <FooterSection />
       </div>
