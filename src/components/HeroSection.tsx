@@ -11,7 +11,7 @@ import {
 } from "@/lib/motion";
 
 const HERO_HIGHLIGHTS = [
-  "Live Monthly Zoom & Q&A",
+  "Monthly Live Q&A Session",
   "Private Recorded Vault",
   "Practical Tools & Accountability",
 ] as const;
