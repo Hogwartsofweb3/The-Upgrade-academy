@@ -7,9 +7,9 @@ import { TuaPatternBand } from "@/components/BrandMark";
 import { EDITORIAL_EASE, VIEWPORT_ONCE, fadeUpVariants } from "@/lib/motion";
 
 const CREDENTIALS = [
-  "Lead Pastor, The Publishers House (Jos & Abuja)",
-  "Medical Doctor & Seasoned Leadership Mentor",
+  "Medical Doctor, Life Coach & Preacher",
   "Founder & Lead Coach, The Upgrade Academy",
+  "Seasoned Mentor to Emerging Leaders & Professionals",
 ] as const;
 
 export function AboutCoachSection() {
@@ -70,26 +70,24 @@ export function AboutCoachSection() {
               Dr. Joshua Agunbiade
             </h2>
             <p className="mt-1 text-sm font-semibold text-peach/90 sm:text-base">
-              Medical Doctor • Lead Pastor, The Publishers House (Jos &amp; Abuja)
+              Medical Doctor, Life Coach &amp; Preacher
             </p>
 
             <div className="mt-6 space-y-4 text-sm leading-relaxed text-warm-white/80 sm:text-base">
               <p>
-                The Upgrade Academy was born out of a deep pastoral conviction
-                that young people deserve far more than temporary inspiration
-                and theoretical knowledge. They need clear direction, dependable
+                The Upgrade Academy was born out of a deep conviction that young
+                people deserve far more than temporary inspiration and
+                theoretical knowledge. They need clear direction, dependable
                 structure, practical wisdom, and intentional environments that
                 sustain long-term growth.
               </p>
               <p>
-                As a medical doctor and the Lead Pastor of{" "}
-                <strong className="text-warm-white">The Publishers House</strong>{" "}
-                in Jos and Abuja, Dr. Joshua Agunbiade translates that
-                conviction through{" "}
+                As a medical doctor, life coach, and preacher, Dr. Joshua
+                Agunbiade translates that conviction through{" "}
                 <strong className="text-warm-white">The Ordered Life</strong>{" "}
                 into a disciplined 12-month mentorship ecosystem, grounded in
-                faith and timeless principles while welcoming growth-minded
-                leaders from every background.
+                timeless principles while welcoming growth-minded leaders from
+                every background.
               </p>
             </div>
 

@@ -13,7 +13,7 @@ export const FAQS = [
   },
   {
     q: "What is the refund policy?",
-    a: "Monthly Plan members receive a full refund if they are unable to access the live class or recorded materials. Annual Plan members who decide after any number of months (for example, after 2 or 3 months) that they do not wish to continue are refunded the remaining unused balance (after deducting accessed months at ₦7,500/month). To apply, email thevineglobal1@gmail.com with your full name and Squad reference; approved refunds are processed within 5–7 business days.",
+    a: "All tuition payments (Monthly and Annual) are non-refundable once access is granted. A full refund is issued only if you have paid and are unable to access the live Q&A sessions, classes, or recorded Media Vault materials due to a verified issue on our end. To report an access issue, email thevineglobal1@gmail.com with your full name and Squad reference; verified refunds are processed within 5–7 business days.",
   },
   {
     q: "Is there a certificate?",

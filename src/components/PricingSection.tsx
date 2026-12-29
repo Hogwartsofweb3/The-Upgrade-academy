@@ -373,7 +373,7 @@ export function PricingSection({
           </div>
         </motion.div>
 
-        {/* Visible Pro-Rata & Access Refund Policy Card (Not Hidden in FAQs) */}
+        {/* Visible Strict Access-Only Refund Policy Card */}
         <motion.div
           variants={fadeUpVariants}
           initial="hidden"
@@ -387,7 +387,7 @@ export function PricingSection({
             </div>
             <div className="flex-1 space-y-3 text-sm">
               <h3 className="text-sm font-extrabold uppercase tracking-[0.12em] text-charcoal">
-                Transparent Pro-Rata &amp; Access Refund Policy
+                Clear Access-Only Refund Policy
               </h3>
               <ol className="space-y-2.5 text-xs leading-relaxed text-charcoal/85 sm:text-sm">
                 <li className="flex items-start gap-2.5">
@@ -395,9 +395,9 @@ export function PricingSection({
                     1
                   </span>
                   <span>
-                    <strong className="text-charcoal">Monthly Plan:</strong>{" "}
-                    Full refund if you are unable to access your paid live
-                    session or recorded vault materials.
+                    <strong className="text-charcoal">Non-Refundable Tuition:</strong>{" "}
+                    All Monthly and Annual tuition payments are non-refundable
+                    once access to the program has been granted.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
@@ -405,11 +405,11 @@ export function PricingSection({
                     2
                   </span>
                   <span>
-                    <strong className="text-charcoal">Annual Plan:</strong> If
-                    you decide after any number of months (for example, after 2
-                    or 3 months) that you no longer wish to continue, we deduct
-                    only the months you accessed (at ₦7,500/month) and refund
-                    your remaining unused balance.
+                    <strong className="text-charcoal">Access Failure Exception:</strong>{" "}
+                    A refund is issued <strong>only</strong> if you have paid
+                    and are unable to access the live Q&amp;A sessions, classes,
+                    or recorded Media Vault materials due to a verified issue on
+                    our end.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
@@ -427,8 +427,9 @@ export function PricingSection({
                     >
                       thevineglobal1@gmail.com
                     </a>{" "}
-                    with your full name and Squad reference. Approved refunds
-                    are processed within <strong>5–7 business days</strong>.
+                    with your full name and Squad reference. Verified
+                    access-failure refunds are processed within{" "}
+                    <strong>5–7 business days</strong>.
                   </span>
                 </li>
               </ol>
@@ -448,7 +449,7 @@ export function PricingSection({
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-charcoal/12 bg-white px-3.5 py-1.5 text-xs font-semibold text-charcoal/80">
             <RotateCcw className="h-3.5 w-3.5 text-vermilion shrink-0" />
-            5–7 Business Day Pro-Rata Refunds
+            Access-Guaranteed Refund Policy
           </span>
         </div>
 

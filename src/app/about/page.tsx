@@ -187,14 +187,13 @@ export default function AboutPage() {
                   Led by Dr. Joshua Agunbiade
                 </h2>
                 <p className="mt-1 text-sm font-semibold text-peach/90">
-                  Medical Doctor • Lead Pastor, The Publishers House (Jos &amp; Abuja)
+                  Medical Doctor, Life Coach &amp; Preacher
                 </p>
                 <p className="mt-4 text-sm leading-relaxed text-warm-white/80 sm:text-base">
                   The Upgrade Academy is led by Dr. Joshua Agunbiade, a medical
-                  doctor and the Lead Pastor of The Publishers House across Jos
-                  and Abuja. Inspired by his pastoral commitment to developing
-                  whole, disciplined leaders, he directs the Academy&apos;s
-                  flagship 12-month mentorship cohort,{" "}
+                  doctor, life coach, and preacher with a deep passion for
+                  developing whole, disciplined leaders. He directs the
+                  Academy&apos;s flagship 12-month mentorship cohort,{" "}
                   <strong className="text-warm-white">The Ordered Life</strong>,
                   combining faith-informed principles with practical, real-world
                   execution.
@@ -207,7 +206,7 @@ export default function AboutPage() {
                   </li>
                   <li className="flex items-center gap-2.5">
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-vermilion" />
-                    <span>Lead Pastor, The Publishers House (Jos &amp; Abuja)</span>
+                    <span>Medical Doctor, Life Coach &amp; Preacher</span>
                   </li>
                 </ul>
 

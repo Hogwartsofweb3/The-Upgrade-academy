@@ -57,16 +57,16 @@ const LEGAL_DOCS: Record<
     updated: "Effective 2026–2027",
     sections: [
       {
-        heading: "1. Monthly Plan Access Refund",
-        body: "If you pay for a Monthly Plan class and are unable to access the live session or recorded vault materials due to a platform or access issue, you are eligible for a full refund.",
+        heading: "1. Non-Refundable Tuition",
+        body: "All Monthly and Annual tuition payments are non-refundable once access to the program, live Q&A links, or Private Media Vault has been granted.",
       },
       {
-        heading: "2. Annual Plan Pro-Rata Continuation Refund",
-        body: "If you pay for the Annual Plan (₦80,000) and decide after any number of months (for example, after 2 or 3 months) that you do not wish to continue, we deduct only the months already accessed (calculated at the ₦7,500/month rate) and refund your remaining unused balance.",
+        heading: "2. Access Failure Exception",
+        body: "A full refund is issued only if you have paid for your plan and are unable to access the live Q&A sessions, classes, or recorded materials due to a verified technical or platform issue on our end.",
       },
       {
         heading: "3. How to Apply & Processing Timeline",
-        body: "Email thevineglobal1@gmail.com with your full name, registered email address, and Squad transaction reference. Once verified, your Media Vault access is closed and your refund is processed within 5–7 business days back to your original payment method.",
+        body: "Email thevineglobal1@gmail.com with your full name, registered email address, and Squad transaction reference. Verified access-failure refunds are processed within 5–7 business days back to your original payment method.",
       },
     ],
   },

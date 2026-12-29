@@ -2,13 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  BookOpen,
-  CheckSquare,
-  Clock,
-  FileText,
-} from "lucide-react";
+import { ArrowRight, BookOpen, Check } from "lucide-react";
 import { TuaPatternBand } from "@/components/BrandMark";
 import {
   EDITORIAL_EASE,
@@ -16,26 +10,10 @@ import {
   heroStaggerContainer,
 } from "@/lib/motion";
 
-/**
- * Tangible Value Stack extracted directly from The Ordered Life 12-month curriculum
- * (January: Write the Vision, February: Currency of Time, April: Business of Order)
- */
-const HERO_VALUE_STACK = [
-  {
-    icon: FileText,
-    title: "12-Month Vision Charter",
-    detail: "Documented personal blueprint & quarterly milestones",
-  },
-  {
-    icon: Clock,
-    title: "Weekly Time-Audit System",
-    detail: "Practical operating rhythm to eliminate focus leaks",
-  },
-  {
-    icon: CheckSquare,
-    title: "Order & Stewardship Toolkit",
-    detail: "Repeatable checklists, accountability prompts & replays",
-  },
+const HERO_HIGHLIGHTS = [
+  "Live Monthly Zoom & Q&A",
+  "Private Recorded Vault",
+  "Practical Tools & Accountability",
 ] as const;
 
 export function HeroSection() {
@@ -123,33 +101,26 @@ export function HeroSection() {
               </a>
             </div>
 
-            {/* Tangible Curriculum Value Stack */}
-            <motion.div
+            {/* Clean Borderless 3-Point Check Strip (Zero False-Button Clutter on Mobile) */}
+            <motion.ul
               variants={heroLineVariants}
-              className="mt-6 grid w-full max-w-2xl grid-cols-1 gap-2.5 border-t border-charcoal/12 pt-5 sm:mt-8 sm:grid-cols-3 sm:gap-4 sm:pt-6"
+              className="mt-6 flex w-full max-w-xl flex-wrap items-center gap-x-5 gap-y-2 border-t border-charcoal/12 pt-5 sm:mt-8 sm:pt-6"
             >
-              {HERO_VALUE_STACK.map(({ icon: Icon, title, detail }) => (
-                <div
-                  key={title}
-                  className="flex items-start gap-2.5 rounded-xl border border-charcoal/8 bg-warm-white-pure/90 p-3 sm:flex-col sm:gap-1.5"
+              {HERO_HIGHLIGHTS.map((item) => (
+                <li
+                  key={item}
+                  className="inline-flex items-center gap-2 text-xs font-bold text-charcoal/80 sm:text-sm"
                 >
-                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-vermilion/10 text-vermilion">
-                    <Icon className="h-3.5 w-3.5" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-xs font-extrabold leading-snug text-charcoal sm:text-[13px]">
-                      {title}
-                    </p>
-                    <p className="mt-0.5 text-[11px] leading-snug text-charcoal/65">
-                      {detail}
-                    </p>
-                  </div>
-                </div>
+                  <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-vermilion/12 text-vermilion">
+                    <Check className="h-2.5 w-2.5 stroke-[3]" />
+                  </span>
+                  <span>{item}</span>
+                </li>
               ))}
-            </motion.div>
+            </motion.ul>
           </motion.div>
 
-          {/* Right Column: Editorial Portrait of Dr. Joshua Agunbiade + Credibility Note */}
+          {/* Right Column: Consolidated Editorial Portrait of Dr. Joshua Agunbiade */}
           <motion.div
             initial={{ opacity: 0, scale: 1.03 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -162,7 +133,7 @@ export function HeroSection() {
                   <div className="relative aspect-[4/5] w-full flex-1 overflow-hidden bg-charcoal-soft">
                     <Image
                       src="/images/dr-joshua-hero.jpg"
-                      alt="Dr. Joshua Agunbiade, Founder & Lead Coach, The Upgrade Academy"
+                      alt="Dr. Joshua Agunbiade, Medical Doctor, Life Coach & Preacher"
                       fill
                       priority
                       sizes="(max-width: 1024px) 100vw, 44vw"
@@ -176,7 +147,7 @@ export function HeroSection() {
                       </span>
                     </div>
 
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal via-charcoal/88 to-transparent px-5 pt-20 pb-5 sm:px-6 sm:pb-6">
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal via-charcoal/90 to-transparent px-5 pt-20 pb-5 sm:px-6 sm:pb-6">
                       <p className="font-editorial italic text-xs text-peach sm:text-sm">
                         &ldquo;You will not remain where you started.&rdquo;
                       </p>
@@ -185,8 +156,8 @@ export function HeroSection() {
                           <p className="text-base font-extrabold tracking-tight text-warm-white sm:text-lg">
                             Dr. Joshua Agunbiade
                           </p>
-                          <p className="text-xs font-medium text-warm-white/75">
-                            Lead Pastor, The Publishers House (Jos &amp; Abuja)
+                          <p className="text-xs font-medium text-warm-white/80">
+                            Medical Doctor, Life Coach &amp; Preacher
                           </p>
                         </div>
                         <span className="shrink-0 rounded-md bg-vermilion/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-warm-white">
@@ -202,21 +173,6 @@ export function HeroSection() {
                     className="w-6 shrink-0 sm:w-8 border-l border-charcoal/20"
                   />
                 </div>
-              </div>
-
-              {/* Centered Credibility Note Directly Beneath Portrait (Mobile & Desktop) */}
-              <div className="mt-4 rounded-xl border border-charcoal/12 bg-warm-white-pure px-4 py-3 text-center shadow-xs">
-                <p className="text-xs font-bold leading-relaxed text-charcoal/85 sm:text-[13px]">
-                  Mentored directly by{" "}
-                  <strong className="font-extrabold text-charcoal">
-                    Dr. Joshua Agunbiade
-                  </strong>{" "}
-                  (Medical Doctor &amp; Lead Pastor of{" "}
-                  <strong className="font-extrabold text-vermilion">
-                    The Publishers House
-                  </strong>
-                  , Jos &amp; Abuja).
-                </p>
               </div>
             </div>
           </motion.div>

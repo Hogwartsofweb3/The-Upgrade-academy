@@ -156,7 +156,7 @@ function buildBrandedFooter(includeRefund = true): string {
           ${
             includeRefund
               ? `<p style="margin:0 0 12px;font-size:11.5px;color:#C8C3B8;">
-                  <strong style="color:#F4F1E8;">Refund Policy:</strong> Monthly members unable to access sessions receive a full refund. Annual members who choose not to continue receive a pro-rata balance refund (minus accessed months at ₦7,500/mo) within 5–7 business days.
+                  <strong style="color:#F4F1E8;">Refund Policy:</strong> Tuition payments are non-refundable once access is granted. Refunds apply only if you are unable to access paid classes, live Q&amp;As, or recorded materials due to a verified issue on our end (processed within 5–7 business days).
                 </p>`
               : ""
           }

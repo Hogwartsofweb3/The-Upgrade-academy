@@ -7,9 +7,11 @@ import {
   ArrowRight,
   Calendar,
   CheckCircle2,
+  CheckSquare,
   ChevronLeft,
   ChevronRight,
   Clock,
+  FileText,
   Lock,
   Radio,
   Unlock,
@@ -44,6 +46,24 @@ const OVERVIEW_ITEMS = [
     icon: Clock,
     label: "Progressive Unlock",
     value: "Next month opens 3 days before month-end",
+  },
+] as const;
+
+const CURRICULUM_DELIVERABLES = [
+  {
+    icon: FileText,
+    title: "12-Month Vision Charter",
+    detail: "Documented personal blueprint & quarterly milestones",
+  },
+  {
+    icon: Clock,
+    title: "Weekly Time-Audit System",
+    detail: "Practical operating rhythm to eliminate focus leaks",
+  },
+  {
+    icon: CheckSquare,
+    title: "Order & Stewardship Toolkit",
+    detail: "Repeatable checklists, accountability prompts & replays",
   },
 ] as const;
 
@@ -223,6 +243,28 @@ export function CurriculumCarousel() {
             </div>
           ))}
         </motion.div>
+
+        {/* Core Curriculum Deliverables Strip */}
+        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {CURRICULUM_DELIVERABLES.map(({ icon: Icon, title, detail }) => (
+            <div
+              key={title}
+              className="flex items-start gap-3 rounded-xl border border-charcoal/10 bg-white p-3.5 shadow-2xs"
+            >
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-vermilion/10 text-vermilion">
+                <Icon className="h-4 w-4" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-extrabold text-charcoal sm:text-sm">
+                  {title}
+                </p>
+                <p className="mt-0.5 text-[11px] leading-snug text-charcoal/65 sm:text-xs">
+                  {detail}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
 
         {/* Locked-Month Interactive Notice Banner */}
         <AnimatePresence>
