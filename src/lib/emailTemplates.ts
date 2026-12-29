@@ -466,7 +466,7 @@ export function buildScholarshipAwardEmail(
 
           ${buildCredentialPass("Personal Scholarship Vault Credential", data.accessToken, portalUrl)}
 
-          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FAF8F3;border:1px solid #E5E0D5;border-radius:12px;overflow:hidden;margin-bottom:20px;">
+          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FAF8F3;border:1px solid #E5E0D5;border-radius:12px;overflow:hidden;margin-bottom:18px;">
             <tr>
               <td style="padding:12px 18px;background:#F4F1E8;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#F44336;">
                 Your Next Steps
@@ -475,8 +475,29 @@ export function buildScholarshipAwardEmail(
             <tr>
               <td style="padding:14px 18px;font-size:13px;line-height:1.7;color:#333333;">
                 <p style="margin:0 0 8px;"><strong>1. Activate Your Vault:</strong> Visit <a href="${escapeHtml(portalUrl)}" style="color:#F44336;font-weight:700;text-decoration:none;">${escapeHtml(portalUrl)}</a> and sign in with your registered email (<strong>${escapeHtml(data.email)}</strong>) and credential above.</p>
-                <p style="margin:0 0 8px;"><strong>2. Attend Live Sessions:</strong> Watch your inbox for your monthly Zoom link and schedule reminders ahead of each teaching.</p>
+                <p style="margin:0 0 8px;"><strong>2. Attend Live Sessions Consistently:</strong> Watch your inbox for your monthly Zoom link and schedule reminders ahead of each teaching.</p>
                 <p style="margin:0;"><strong>3. Honor Exclusivity:</strong> Your token is permanently bound to your email and one active device. Sharing your token or attempting to record sessions will automatically revoke your scholarship.</p>
+              </td>
+            </tr>
+          </table>
+
+          <!-- Mandatory Attendance & Commitment Policy -->
+          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FFF4EC;border:1px solid #FFBE98;border-left:4px solid #191919;border-radius:12px;margin-bottom:20px;">
+            <tr>
+              <td style="padding:16px 18px;font-size:12.5px;line-height:1.65;color:#191919;">
+                <p style="margin:0 0 6px;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#F44336;">
+                  Attendance &amp; Commitment Policy (Conditional Award)
+                </p>
+                <p style="margin:0 0 8px;">
+                  ${
+                    isAnnual
+                      ? "Your <strong>Annual Scholarship</strong> is conditional and strictly tied to active participation. Failure to consistently attend live monthly sessions without prior permission will result in the <strong>revocation of your scholarship and Media Vault access</strong>."
+                      : "Your <strong>Monthly Scholarship</strong> is conditional and strictly tied to active participation. If you fail to attend the live session for your awarded month without prior permission, your scholarship <strong>expires automatically</strong>."
+                  }
+                </p>
+                <p style="margin:0;">
+                  <strong>Unavoidable Absence Protocol:</strong> If an urgent situation prevents you from attending a live session, you must email <a href="mailto:thevineglobal1@gmail.com?subject=Scholarship%20Absence%20Request" style="color:#F44336;font-weight:700;text-decoration:none;">thevineglobal1@gmail.com</a> <strong>before the session begins</strong> to request formal permission so our team is aware.
+                </p>
               </td>
             </tr>
           </table>
