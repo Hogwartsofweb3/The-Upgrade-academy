@@ -321,24 +321,34 @@ export function PricingSection({
               Annual Saves 11.11%
             </span>
           </div>
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[520px] text-left text-xs sm:text-sm">
+          <div>
+            <table className="w-full table-fixed text-left text-[11px] leading-snug sm:text-sm">
               <thead>
-                <tr className="border-b border-charcoal/10 bg-warm-white-pure text-[11px] font-extrabold uppercase tracking-wider text-charcoal/65">
-                  <th className="px-5 py-3">What You Gain</th>
-                  <th className="px-4 py-3 text-center">Monthly (₦7,500)</th>
-                  <th className="bg-charcoal px-4 py-3 text-center text-peach">
-                    Annual (₦80,000)
+                <tr className="border-b border-charcoal/10 bg-warm-white-pure text-[10px] font-extrabold uppercase tracking-wider text-charcoal/65 sm:text-[11px]">
+                  <th className="w-[46%] px-3 py-2.5 sm:w-[50%] sm:px-5 sm:py-3">
+                    What You Gain
+                  </th>
+                  <th className="w-[26%] px-1.5 py-2.5 text-center sm:w-[25%] sm:px-4 sm:py-3">
+                    Monthly
+                    <span className="block font-bold text-charcoal/50 sm:inline sm:ml-1">
+                      (₦7.5k)
+                    </span>
+                  </th>
+                  <th className="w-[28%] bg-charcoal px-1.5 py-2.5 text-center text-peach sm:w-[25%] sm:px-4 sm:py-3">
+                    Annual
+                    <span className="block font-bold text-peach/80 sm:inline sm:ml-1">
+                      (₦80k)
+                    </span>
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-charcoal/8">
                 {COMPARISON_ROWS.map((row) => (
                   <tr key={row.feature}>
-                    <td className="px-5 py-3 font-semibold text-charcoal/85">
+                    <td className="px-3 py-2.5 font-semibold text-charcoal/85 sm:px-5 sm:py-3">
                       {row.feature}
                     </td>
-                    <td className="px-4 py-3 text-center text-charcoal/65">
+                    <td className="px-1.5 py-2.5 text-center text-charcoal/65 sm:px-4 sm:py-3">
                       {typeof row.monthly === "boolean" ? (
                         row.monthly ? (
                           <Check className="mx-auto h-4 w-4 text-vermilion" />
@@ -349,7 +359,7 @@ export function PricingSection({
                         <span>{row.monthly}</span>
                       )}
                     </td>
-                    <td className="bg-charcoal/[0.04] px-4 py-3 text-center font-bold text-charcoal">
+                    <td className="bg-charcoal/[0.04] px-1.5 py-2.5 text-center font-bold text-charcoal sm:px-4 sm:py-3">
                       {typeof row.annual === "boolean" ? (
                         <Check className="mx-auto h-4 w-4 stroke-[3] text-vermilion" />
                       ) : (

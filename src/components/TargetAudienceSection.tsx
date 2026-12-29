@@ -99,7 +99,7 @@ export function TargetAudienceSection() {
                 href="#apply"
                 className="group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-vermilion px-6 text-sm font-extrabold text-warm-white shadow-[0_8px_22px_rgba(244,67,54,0.28)] transition-all hover:bg-vermilion-dark active:scale-[0.98]"
               >
-                <span>This Sounds Like Me • Apply Now</span>
+                <span>Apply for The Ordered Life</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
             </div>
@@ -149,7 +149,7 @@ export function TargetAudienceSection() {
                 href="#apply"
                 className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-vermilion px-6 text-sm font-extrabold text-warm-white shadow-[0_8px_22px_rgba(244,67,54,0.28)] transition-all hover:bg-vermilion-dark active:scale-[0.98]"
               >
-                <span>This Sounds Like Me • Apply Now</span>
+                <span>Apply for The Ordered Life</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
             </div>

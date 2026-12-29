@@ -9,7 +9,7 @@ const COMMITMENTS = [
     index: "01",
     title: "EQUIP",
     description:
-      "Interactive blueprints, time-audit worksheets, and practical frameworks delivered in every monthly teaching and podcast so you know exactly what to execute.",
+      "Interactive blueprints, time-audit tools, and practical monthly frameworks.",
     surface: "bg-vermilion",
     tabFill: "#F44336",
     titleColor: "text-warm-white",
@@ -21,7 +21,7 @@ const COMMITMENTS = [
     index: "02",
     title: "DEVELOP",
     description:
-      "Reliable monthly accountability prompts and honest review checkpoints that turn inspiration into consistent habits, disciplined character, and leadership capacity.",
+      "Reliable accountability prompts and review checkpoints that build daily discipline.",
     surface: "bg-peach",
     tabFill: "#FFBE98",
     titleColor: "text-charcoal",
@@ -33,7 +33,7 @@ const COMMITMENTS = [
     index: "03",
     title: "EMPOWER",
     description:
-      "A high-trust mentorship environment and community where tested wisdom translates directly into measurable career, business, ministry, and relational impact.",
+      "A high-trust mentorship community turning wisdom into lasting life impact.",
     surface: "bg-warm-white",
     tabFill: "#F4F1E8",
     titleColor: "text-vermilion",
@@ -78,7 +78,7 @@ export function VisionPillarsSection() {
                 href="#apply"
                 className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-charcoal px-6 text-sm font-bold text-warm-white transition-all hover:bg-vermilion active:scale-[0.98]"
               >
-                <span>Step Into Your Next Level</span>
+                <span>Apply for The Ordered Life</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
             </div>
@@ -228,7 +228,7 @@ export function VisionPillarsSection() {
               href="#apply"
               className="group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-vermilion px-7 text-sm font-extrabold text-warm-white shadow-[0_10px_28px_rgba(244,67,54,0.35)] transition-all hover:bg-vermilion-dark active:scale-[0.98]"
             >
-              <span>Join the Next Cohort</span>
+              <span>Apply for The Ordered Life</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
           </div>
