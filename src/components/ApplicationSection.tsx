@@ -10,7 +10,6 @@ import {
   CheckCircle2,
   Loader2,
   Lock,
-  MessageCircle,
   ShieldCheck,
   X,
 } from "lucide-react";
@@ -110,9 +109,6 @@ export function ApplicationSection({
 
   const activePlan = getPlanById(selectedPlan);
   const squadPublicKey = process.env.NEXT_PUBLIC_SQUAD_PUBLIC_KEY || "";
-  const whatsappOnboardingUrl =
-    process.env.NEXT_PUBLIC_WHATSAPP_COMMUNITY_URL ||
-    "https://wa.me/2349072453234?text=Hello%20The%20Upgrade%20Academy%2C%20I%20just%20completed%20my%20enrollment%20for%20The%20Ordered%20Life.";
 
   const toggleArea = (area: string) => {
     setForm((prev) => {
@@ -299,9 +295,13 @@ export function ApplicationSection({
                 Welcome to The Ordered Life, {form.fullName.split(" ")[0]}!
               </h3>
               <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-charcoal/75 sm:text-base">
-                Your seat under <strong>{activePlan.name}</strong> is reserved. A
-                confirmation receipt has been queued for{" "}
-                <strong>{form.email}</strong>.
+                Your seat under <strong>{activePlan.name}</strong> is reserved.
+                Your verified payment receipt, Private Media Vault token, and
+                onboarding details
+                {activePlan.id === "full-year"
+                  ? " (including your exclusive Annual WhatsApp Community invite)"
+                  : ""}{" "}
+                have been sent to <strong>{form.email}</strong>.
               </p>
 
               <div className="mx-auto mt-6 max-w-md rounded-2xl border border-charcoal/12 bg-warm-white p-4 text-left text-sm">
@@ -323,26 +323,11 @@ export function ApplicationSection({
                 </div>
               </div>
 
-              <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                {activePlan.id === "full-year" ? (
-                  <a
-                    href={whatsappOnboardingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-vermilion px-6 text-sm font-bold text-warm-white transition-all hover:bg-vermilion-dark"
-                  >
-                    <MessageCircle className="h-4 w-4" />
-                    <span>Join Annual WhatsApp Community</span>
-                  </a>
-                ) : (
-                  <span className="inline-flex h-12 items-center justify-center rounded-xl bg-charcoal px-6 text-sm font-bold text-warm-white">
-                    Check Your Inbox for Your Private Vault Token
-                  </span>
-                )}
+              <div className="mt-7 flex items-center justify-center">
                 <button
                   type="button"
                   onClick={() => setStatus("idle")}
-                  className="h-12 rounded-xl border border-charcoal/20 px-5 text-sm font-bold text-charcoal hover:bg-charcoal/5"
+                  className="h-12 rounded-xl border border-charcoal/20 bg-white px-6 text-sm font-bold text-charcoal transition-colors hover:border-charcoal hover:bg-charcoal hover:text-warm-white"
                 >
                   Submit Another Application
                 </button>
