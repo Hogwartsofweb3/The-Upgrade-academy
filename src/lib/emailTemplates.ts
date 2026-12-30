@@ -22,6 +22,10 @@ export interface ScholarshipAwardData {
   fullName: string;
   email: string;
   tier: PlanId;
+  /** Number of months awarded for Monthly Scholarships (1, 2, 3, 6, etc.). Defaults to 1 for monthly, 12 for full-year. */
+  monthsAwarded?: number;
+  /** Optional human-readable period label, e.g. "January 2027" or "January – March 2027". */
+  awardPeriod?: string;
   accessToken: string;
 }
 
@@ -432,7 +436,116 @@ export function buildApplicantWelcomeEmail(
 }
 
 /**
- * Branded Email #3: Scholarship Award Notification
+ * Branded Email #3A: Monthly Scholarship Award Notification (Supports 1 Month or Multi-Month Awards)
+ */
+export function buildMonthlyScholarshipAwardEmail(
+  data: ScholarshipAwardData,
+  portalUrl: string
+): {
+  subject: string;
+  html: string;
+} {
+  const months = Math.max(1, Math.min(11, Math.round(data.monthsAwarded ?? 1)));
+  const isSingleMonth = months === 1;
+  const durationLabel = isSingleMonth ? "1-Month" : `${months}-Month`;
+  const durationWords = isSingleMonth
+    ? "1 full month"
+    : `${months} consecutive months`;
+  const periodText =
+    data.awardPeriod?.trim() ||
+    (isSingleMonth ? "Your Upcoming Cohort Month" : `${months} Consecutive Cohort Months`);
+
+  const attendanceClause = isSingleMonth
+    ? "Your <strong>1-Month Scholarship</strong> is conditional and strictly tied to active participation. If you fail to attend the live session for your awarded month without prior permission, your scholarship <strong>expires automatically</strong>."
+    : `Your <strong>${durationLabel} Scholarship</strong> is conditional and strictly tied to active participation. Failing to consistently attend the live monthly sessions during your ${months}-month award without prior permission will result in the <strong>immediate revocation of your remaining scholarship months and Media Vault access</strong>.`;
+
+  return {
+    subject: `Congratulations! You Have Been Awarded a ${durationLabel} Scholarship to The Ordered Life`,
+    html: `
+<!DOCTYPE html>
+<html>
+  <body style="margin:0;padding:24px;background-color:#F4F1E8;font-family:Arial,Helvetica,sans-serif;color:#191919;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;margin:0 auto;background:#FFFFFF;border-radius:16px;overflow:hidden;border:1px solid #E5E0D5;">
+      ${buildBrandedHeader(
+        `${durationLabel} Scholarship Pass`,
+        `Congratulations, You Have Been Awarded a ${durationLabel} Scholarship`,
+        "The Upgrade Academy Scholarship Fund"
+      )}
+      <tr>
+        <td style="padding:30px 32px;">
+          <p style="margin:0 0 14px;font-size:15px;line-height:1.6;">
+            Dear <strong>${escapeHtml(data.fullName)}</strong>,
+          </p>
+          <p style="margin:0 0 6px;font-size:14.5px;line-height:1.7;color:#333333;">
+            We are delighted to inform you that Dr. Joshua Agunbiade and The Upgrade Academy Admissions Team have awarded you a <strong>${durationLabel} Mentorship Scholarship</strong> covering <strong>${durationWords}</strong> of <strong>The Ordered Life</strong>. You have full member access to the live Zoom Q&amp;A ${isSingleMonth ? "session" : "sessions"}, deep-dive ${isSingleMonth ? "podcast" : "podcasts"}, and our Private Recorded Media Vault for your awarded period.
+          </p>
+
+          ${buildCredentialPass(`Personal ${durationLabel} Scholarship Credential`, data.accessToken, portalUrl)}
+
+          <!-- Award Summary Ledger -->
+          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FAF8F3;border:1px solid #E5E0D5;border-radius:12px;overflow:hidden;margin-bottom:18px;">
+            <tr>
+              <td colspan="2" style="padding:12px 18px;background:#F4F1E8;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#F44336;">
+                Scholarship Award Summary
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:10px 18px;border-bottom:1px solid #ECE7DC;font-size:13px;color:#666666;">Award Duration</td>
+              <td align="right" style="padding:10px 18px;border-bottom:1px solid #ECE7DC;font-size:13px;font-weight:800;color:#191919;">${durationLabel} Scholarship</td>
+            </tr>
+            <tr>
+              <td style="padding:10px 18px;border-bottom:1px solid #ECE7DC;font-size:13px;color:#666666;">Covered Period</td>
+              <td align="right" style="padding:10px 18px;border-bottom:1px solid #ECE7DC;font-size:13px;font-weight:700;color:#F44336;">${escapeHtml(periodText)}</td>
+            </tr>
+            <tr>
+              <td style="padding:10px 18px;font-size:13px;color:#666666;">Inclusions</td>
+              <td align="right" style="padding:10px 18px;font-size:12.5px;font-weight:700;color:#191919;">Live Zoom Q&amp;A + Podcast + Media Vault</td>
+            </tr>
+          </table>
+
+          <!-- Next Steps -->
+          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FAF8F3;border:1px solid #E5E0D5;border-radius:12px;overflow:hidden;margin-bottom:18px;">
+            <tr>
+              <td style="padding:12px 18px;background:#F4F1E8;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#F44336;">
+                Your Next Steps
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:14px 18px;font-size:13px;line-height:1.7;color:#333333;">
+                <p style="margin:0 0 8px;"><strong>1. Activate Your Vault:</strong> Visit <a href="${escapeHtml(portalUrl)}" style="color:#F44336;font-weight:700;text-decoration:none;">${escapeHtml(portalUrl)}</a> and sign in with your registered email (<strong>${escapeHtml(data.email)}</strong>) and credential above.</p>
+                <p style="margin:0 0 8px;"><strong>2. Attend Your Live ${isSingleMonth ? "Session" : "Sessions"}:</strong> Watch your inbox for your Zoom link and schedule reminders ahead of each teaching.</p>
+                <p style="margin:0;"><strong>3. Honor Exclusivity:</strong> Your token is permanently bound to your email and one active device. Sharing your token or attempting to record sessions will automatically revoke your scholarship.</p>
+              </td>
+            </tr>
+          </table>
+
+          <!-- Mandatory Attendance & Commitment Policy -->
+          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FFF4EC;border:1px solid #FFBE98;border-left:4px solid #191919;border-radius:12px;margin-bottom:18px;">
+            <tr>
+              <td style="padding:16px 18px;font-size:12.5px;line-height:1.65;color:#191919;">
+                <p style="margin:0 0 6px;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#F44336;">
+                  Attendance &amp; Commitment Policy (Conditional Award)
+                </p>
+                <p style="margin:0 0 8px;">${attendanceClause}</p>
+                <p style="margin:0;">
+                  <strong>Unavoidable Absence Protocol:</strong> If an urgent situation prevents you from attending a live session, you must email <a href="mailto:thevineglobal1@gmail.com?subject=Scholarship%20Absence%20Request" style="color:#F44336;font-weight:700;text-decoration:none;">thevineglobal1@gmail.com</a> <strong>before the session begins</strong> to request formal permission so our team is aware.
+                </p>
+              </td>
+            </tr>
+          </table>
+
+          ${buildSignOff()}
+        </td>
+      </tr>
+      ${buildBrandedFooter(false)}
+    </table>
+  </body>
+</html>`,
+  };
+}
+
+/**
+ * Branded Email #3: Scholarship Award Notification (Automatically routes Monthly 1/Multi-Month vs Annual)
  */
 export function buildScholarshipAwardEmail(
   data: ScholarshipAwardData,
@@ -442,10 +555,12 @@ export function buildScholarshipAwardEmail(
   subject: string;
   html: string;
 } {
-  const isAnnual = data.tier === "full-year";
-  const tierLabel = isAnnual
-    ? "Annual Mentorship Scholarship (12 Months)"
-    : "Monthly Mentorship Scholarship";
+  if (data.tier === "monthly") {
+    return buildMonthlyScholarshipAwardEmail(data, portalUrl);
+  }
+
+  const isAnnual = true;
+  const tierLabel = "Annual Mentorship Scholarship (12 Months)";
 
   return {
     subject: `Congratulations! You Have Been Awarded a Scholarship to The Ordered Life`,
